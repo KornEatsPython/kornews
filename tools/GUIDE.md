@@ -22,16 +22,27 @@ For a morning edition, read the two most recent documents in "editions" (order b
 
 Aim for 70 to 85 web calls, never more than 90. Send independent searches together. Use mode "extended" for breaking news.
 
-How many full stories, every day:
+Readers want real depth in every topic, so stories build up through the day. The morning edition starts each topic, and each two-hour update fills in two or three of them (section 8, step D).
 
-- **Politics: 4 to 6.** Congress, White House, courts, elections, agencies; what actually changed. At least 2 get a deep dive (section 2c).
-- **AI/Tech: 3 to 4.** What companies shipped, broke or got sued for; new models and what they can really do; research that matters; chips, power and money; AI rules; jobs and schools; security problems that touch ordinary people. At least 2 get a deep dive.
-- **Money: 2 to 3.** Jobs, prices, rates, housing, taxes, markets.
-- **World: 2 to 3.** Wars, trade, alliances and how they reach the U.S.
-- **Home: 1 or 2.** The biggest South Carolina stories of the day, ones that matter across the state.
-- **Health, Science and Weather, Sports: 1 each when something real happened**, 2 on a big day.
-- **Music, Movies, TV, Schools and Family, Good News:** a full story when something real happened.
-- 18 to 22 full stories in all. The lead story always gets a deep dive, whatever its category. Every category also has at least two items counting quick hits (one is enough for Music, Movies and TV). Never pad: a thin story belongs in quick hits.
+| Topic | Full stories in the morning | By the end of the day | Deep dives by the end of the day |
+|---|---|---|---|
+| Politics | 4 or 5 | 5 to 7 | at least 3 |
+| AI/Tech | 3 or 4 | 4 to 6 | at least 2 |
+| Money | 2 | 3 | 1 |
+| World | 2 | 3 or 4 | 1 |
+| Home (South Carolina) | 1 | 2 | 1 when a story earns it |
+| Health | 1 | 2 or 3 | 1 |
+| Science and Weather | 1 | 2 or 3 | 1 |
+| Sports | 1 | 2 | when a story earns it |
+| Schools and Family | 1 | 2 | when a story earns it |
+| Good News | 1 | 2 | when a story earns it |
+| Music, Movies, TV | 1 each when there is real news | 1 or 2 each | when a story earns it |
+
+- Morning: 18 to 22 full stories. End of day: 28 to 34. Never more than 34.
+- What to look for in each topic: Politics means Congress, White House, courts, elections, agencies and what actually changed. AI/Tech means what companies shipped, broke or got sued for; new models and what they can really do; research that matters; chips, power and money; AI rules; jobs and schools; security problems that touch ordinary people. Money means jobs, prices, rates, housing, taxes, markets. World means wars, trade, alliances and how they reach the U.S. Home means the biggest South Carolina stories, ones that matter across the state.
+- The lead story always gets a deep dive, whatever its category. The morning edition has at least 2 deep dives in Politics and 2 in AI/Tech.
+- Every category also has at least two items counting quick hits (one is enough for Music, Movies and TV).
+- More never means thinner. A full story needs a real development and its own reporting. If a topic truly has nothing more today, stop there; a thin item belongs in quick hits. Don't split one event into two stories, and don't tell the same story in two topics.
 
 What each lighter category wants:
 
@@ -87,7 +98,7 @@ A deep dive is the "deep" field on a story: the part for a reader who wants to r
 
 Plain, short sentences a tired person can follow at 7 AM. Define any term the moment it appears. Never state obvious caveats. No hype, no idioms, no dashes as punctuation, no "here's what to know". "simple" is the plain version; "next_level" is one question that makes the reader think harder, plus two or three sentences on why it is worth thinking about. "you" says concretely how the story reaches an ordinary South Carolina household: money, representatives, family health, work. Name a place when a point applies only there. If the honest link is thin, say something modest, not something forced.
 
-The front page is a short list people scan. It shows each story's "title" and, for the first in each category, only the FIRST SENTENCE of its "nut", so make that sentence carry the news by itself, in under 140 characters. Keep titles under 85 characters. The front page shows the first three stories of a category, so put them in order of importance.
+The front page is a short list people scan. It shows each story's "title" and, for the first in each category, only the FIRST SENTENCE of its "nut", so make that sentence carry the news by itself, in under 140 characters. Keep titles under 85 characters. The front page shows only the first two or three stories of a category, so put each category's biggest story first.
 
 ## 5. The morning document
 
@@ -95,7 +106,7 @@ Write JSON in your working folder (edition.json), in exactly this shape:
 
 ```
 {
- "date":"YYYY-MM-DD", "label":"Thursday, December 31", "published":"5:58 AM ET", "minutes":8,   // minutes: reading time for the titles, nuts and simple versions, without the deep dives
+ "date":"YYYY-MM-DD", "label":"Thursday, December 31", "published":"5:58 AM ET", "minutes":8,   // minutes: reading time for the short version, which is the lead story plus the first story of each category, without deep dives
  "headline":"the day in one sentence, under 95 characters", "dek":"Also today: ... (one sentence)",
  "numbers":[exactly 4 {"label","value" (short, 10 characters or fewer),"note" (one line in plain words: what it is, what it did),"u"}],   // usually markets, the Fed rate, inflation, mortgage rate; swap one for a number that matters more today (gas price, jobless claims, unemployment). Free pages only.
  "stories":[18 to 22, the day's biggest first (it leads the front page), each {
@@ -139,25 +150,41 @@ Write edition.json to the document editions/<today's date> with "set" from the f
 
 ## 8. The two-hour update
 
-Keep it fast and light. Readers want KorNews current, and they also want the day to have an end. So report what moved, and nothing else.
+Each update does two jobs: report what moved, then add depth to the topics whose turn it is. The front page stays short whatever you add, because it shows only the top of each topic.
 
-- **Step A, scan.** Read today's document and note its version. Then send 7 to 10 lookups together (searches in mode "extended"): top U.S. breaking news right now; the lead story's latest; one or two other stories most likely to have moved; Charleston area news; Rock Hill, York County and Charlotte news; markets or a scheduled event if one on today's "watch" lists was due (a vote, a report, Fed news, the 4 PM market close); sports results if a big national game has finished or is due to; AI/Tech; and one of the categories nobody has looked at lately.
-- **Step B, decide.** Run check.py on today's document as it stands. If it lists paywalled, copied or unlabeled links, fix those in this run even if no news moved: swap in free pages, and label the few you keep. That kind of fix needs no "rev", no "changed" and no "updates" entry. If today has fewer than 2 deep dives in Politics or in AI/Tech, add up to 2 in this run, on the stories that deserve them most (section 2c); that also needs no "rev", only the new time in "checked". Then: did anything change, nationally or in either local area, that a reader would want to know before tomorrow? A fresh quote, a repeat of a known position or another outlet matching the story does not count. If nothing did and nothing above needed fixing, write only the field "checked" (for example "1:49 PM ET") to today's document with "merge" (or "update"), then do section 10 and stop. That is a good run, and it will happen often.
-- **Step C, update what moved**, using up to about 12 more web calls, more only for major breaking news or a deep dive. Open the actual articles.
+- **Step A, scan.** Read today's document and note its version. Then send 7 to 10 lookups together (searches in mode "extended"): top U.S. breaking news right now; the lead story's latest; one or two other stories most likely to have moved; Charleston area news; Rock Hill, York County and Charlotte news; markets or a scheduled event if one on today's "watch" lists was due (a vote, a report, Fed news, the 4 PM market close); sports results if a big national game has finished or is due to; and the topics whose turn it is in step D.
+- **Step B, decide.** Run check.py on today's document as it stands. If it lists paywalled, copied or unlabeled links, fix those in this run even if no news moved: swap in free pages, and label the few you keep. That kind of fix needs no "rev", no "changed" and no "updates" entry. Then: did anything change, nationally or in either local area, that a reader would want to know before tomorrow? A fresh quote, a repeat of a known position or another outlet matching the story does not count. If nothing did, skip step C and go to step D.
+- **Step C, update what moved**, using up to about 12 more web calls, more only for major breaking news. Open the actual articles.
   - A story that truly moved: rewrite the parts that are now out of date (title, nut, simple, facts, sides, deep, unknown, watch, sources). Set "rev" to 1, or one more than the "rev" it already has. Set "changed" to one or two plain sentences on what is new, and "at" to the time, such as "1:49 PM".
-  - A new story big enough to matter tomorrow: add it in the full shape with "rev":1, "isNew":true, "changed" saying why it was added, and "at". Never more than 25 stories in total; when it is full, put the item in "wire". Keep every existing story and every "id", so reading marks and notes stay attached. When you change a story's "sources", keep the numbers in "facts" and "deep" pointing at the right ones. Put a new story first only if it is clearly the biggest story of the day.
+  - A new story big enough to matter tomorrow: add it in the full shape with "rev":1, "isNew":true, "changed" saying why it was added, and "at". Never more than 34 stories in total; when it is full, put the item in "wire". Keep every existing story and every "id", so reading marks and notes stay attached. When you change a story's "sources", keep the numbers in "facts" and "deep" pointing at the right ones. Put a new story first only if it is clearly the biggest story of the day.
   - Local: add new items near the top of the right area with "at":"1:49 PM" on each new or rewritten item. Fix items that are out of date, drop the least useful so each area stays at 12 or fewer, and update "weather" if the forecast changed. A purely local change needs no story "rev".
   - Smaller items go in "wire", first within their category. Keep 2 to 5 per category and 46 or fewer in all; drop the stalest. Replace a "tonight" item with the result once it is final.
   - Add one entry to the FRONT of the list "updates": {"at":"1:49 PM","t":"one or two sentences on what changed; for local news, name the area","ids":[ids of the stories that moved, or empty]}. Keep the earlier entries. Skip this entry when only minor local or wire items changed.
   - Set "checked" to the time, such as "1:49 PM ET". Refresh "numbers" when markets moved meaningfully or closed. Rewrite "headline" and "dek" when the lead changed or they are out of date (for example, they say something is due that has already happened). Leave "published", "debate", "blind" and "quiet" alone unless one is now wrong or breaks the link rules.
   - Run check.py, then save the full document as in section 7.
+- **Step D, add depth.** Take the topics whose turn it is, using up to about 25 more web calls:
+
+  | Run | Topics |
+  |---|---|
+  | 7:40 AM | Health, Schools and Family |
+  | 9:40 AM | Money, Science and Weather |
+  | 11:40 AM | World, AI/Tech |
+  | 1:40 PM | Music, Movies, TV (alongside the guides) |
+  | 3:40 PM | AI/Tech, Good News |
+  | 5:40 PM | Politics, Home |
+  | 7:40 PM | Sports, World |
+  | 9:40 PM | the two topics furthest below the table in section 2 |
+  | 11:40 PM | none, close out the day |
+
+  For each topic: read what today's edition already has, search for what it is missing, and add 1 or 2 new full stories (up to 3 if the topic is well short of the table). Give the topic's strongest story a deep dive if the topic has fewer than the table asks for (section 2c); that can be a story already in the edition. Mark each new story with "rev":1, "isNew":true, "changed" as one line on why it is worth reading, and "at". Adding only a deep dive to an existing story needs no "rev". List what you added in one short "updates" entry, such as "Added to Health: two new stories and a deep dive on drug prices." If you find nothing worth a full story, add a quick hit or leave the topic alone.
+- When a run changes nothing at all, write only the field "checked" to today's document with "merge" (or "update"), then do section 10.
 - The 11:40 PM run also makes sure the day's record is right: final scores of votes and big games, market closes and anything that was "due today".
 
 ## 9. The guides
 
 1:40 PM run only, after the news is saved; up to 40 web calls, and never more than 90 in the whole run.
 
-Read guides/music, guides/movies and guides/tv first and note each version. They are living lists: keep what is still right, add what is new, fix what moved, drop what has passed. Never invent a date, a venue, a score or a link; leave a field out instead. Keep every "id" unchanged once it exists, because readers mark items by id. Plain words, short lines, no hype, no spoilers. Set "updated" to today's date (YYYY-MM-DD) and "at" to the time in each one you save. Keep each document under 100 KB.
+Read guides/music, guides/movies and guides/tv first and note each version. They are living lists: keep what is still right, add what is new, fix what moved, drop what has passed. Never invent a date, a venue, a score or a link; leave a field out instead. Keep every "id" unchanged once it exists, because readers mark items by id. Plain words, short lines, no hype, no spoilers. Set "updated" to today's date (YYYY-MM-DD) and "at" to the time in each one you save. Keep each document under 100 KB. Then do step D for Music, Movies and TV with the calls that are left.
 
 - guides/music = {"updated","at",
   - "shows":[{"id","date":"YYYY-MM-DD","end":optional last night of a run,"artist","with":optional openers,"venue","city","area":"Charleston|Charlotte|Atlanta","kind":"Jam|Indie|Alternative|Electronic|Big bands","t":optional one line,"price":optional,"added":"the date you first listed it","n","u"}],

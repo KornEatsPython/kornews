@@ -39,7 +39,7 @@ need(d,["label","published","headline","dek","numbers","stories","local","wire",
 if len(d["numbers"])!=4:bad.append("need exactly 4 numbers")
 for n in d["numbers"]:need(n,["label","value","note","u"],"number");url(n.get("u"),"number")
 up=d.get("updates") or []
-if not 9<=len(d["stories"])<=(25 if up else 22):bad.append("wrong number of stories")
+if not 9<=len(d["stories"])<=(34 if up else 24):bad.append("wrong number of stories")
 have=[s.get("beat") for s in d["stories"]]
 for b in ("Politics","Money","World","Home"):
     if b not in have:bad.append(f"no story for {b}")
@@ -51,6 +51,9 @@ if not up and d.get("date","")>="2027-01-01":   # a new morning edition
     for b,m,k in (("Politics",4,2),("AI/Tech",3,2)):
         if have.count(b)<m:bad.append(f"{b}: needs at least {m} full stories")
         if sum(s.get("beat")==b and bool(s.get("deep")) for s in d["stories"])<k:bad.append(f"{b}: needs at least {k} stories with a deep dive")
+    for b in ("Health","Science and Weather","Sports","Schools and Family","Good News"):
+        if not have.count(b):bad.append(f"{b}: needs a full story")
+    if len(d["stories"])<17:bad.append("a morning edition has 18 to 22 stories")
     if not d["stories"][0].get("deep"):bad.append("the lead story needs a deep dive")
 ids=set()
 for s in d["stories"]:
