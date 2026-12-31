@@ -39,13 +39,19 @@ need(d,["label","published","headline","dek","numbers","stories","local","wire",
 if len(d["numbers"])!=4:bad.append("need exactly 4 numbers")
 for n in d["numbers"]:need(n,["label","value","note","u"],"number");url(n.get("u"),"number")
 up=d.get("updates") or []
-if not 9<=len(d["stories"])<=(18 if up else 14):bad.append("wrong number of stories")
+if not 9<=len(d["stories"])<=(25 if up else 22):bad.append("wrong number of stories")
 have=[s.get("beat") for s in d["stories"]]
 for b in ("Politics","Money","World","Home"):
     if b not in have:bad.append(f"no story for {b}")
 for c in CATS:
     m=1 if c in("Music","Movies","TV") else 2
     if have.count(c)+sum(x.get("beat")==c for x in d["wire"])<m:bad.append(f"{c}: needs at least {m} item(s), counting stories and wire")
+def words(s):return sum(len(p.split()) for x in s.get("deep") or [] for p in x.get("p") or [])
+if not up and d.get("date","")>="2027-01-01":   # a new morning edition
+    for b,m,k in (("Politics",4,2),("AI/Tech",3,2)):
+        if have.count(b)<m:bad.append(f"{b}: needs at least {m} full stories")
+        if sum(s.get("beat")==b and bool(s.get("deep")) for s in d["stories"])<k:bad.append(f"{b}: needs at least {k} stories with a deep dive")
+    if not d["stories"][0].get("deep"):bad.append("the lead story needs a deep dive")
 ids=set()
 for s in d["stories"]:
     w=s.get("id","?");lt=s.get("beat") in LIGHT
@@ -59,6 +65,14 @@ for s in d["stories"]:
         if not up:bad.append(f"{w}: has rev but the edition has no updates")
         if not isinstance(s["rev"],int):bad.append(f"{w}: rev must be a whole number")
     elif s.get("changed") or s.get("isNew"):bad.append(f"{w}: changed or isNew without rev")
+    if s.get("deep"):
+        if not 4<=len(s["deep"])<=7:bad.append(f"{w}: deep needs 4 to 7 parts")
+        if not 450<=words(s)<=1300:bad.append(f"{w}: deep is {words(s)} words, aim for 600 to 1,000")
+        if len(s["sources"])<5:bad.append(f"{w}: a deep dive needs at least 5 sources")
+        for x in s["deep"]:
+            need(x,["h","p"],w+" deep")
+            if not isinstance(x.get("p"),list):bad.append(f"{w}: deep p must be a list of paragraphs")
+            if not x.get("s") or any(not isinstance(i,int) or i>=len(s["sources"]) for i in x["s"]):bad.append(f"{w}: deep part '{x.get('h')}' needs valid source numbers in s")
     if not lt and not s.get("sides") and not s.get("agree"):bad.append(f"{w}: needs sides or agree")
     for k,v in (s.get("sides") or {}).items():
         if k not in("left","center","right"):bad.append(f"{w}: side {k}")
@@ -92,5 +106,5 @@ for x in d.get("blind") or []:
     if x.get("thin") not in("left","right","both"):bad.append("blind: thin")
 g=d["debate"];need(g,["q","yes","no","turns"],"debate")
 if len(g["yes"])!=len(g["no"]):bad.append("debate: sides must have the same number of points")
-if len(json.dumps(d))>230000:bad.append("too large")
+if len(json.dumps(d))>260000:bad.append("too large")
 print("OK" if not bad else "\n".join(bad));sys.exit(bool(bad))
