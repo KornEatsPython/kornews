@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>KorNews</title>
+<meta name="description" content="The news, without the feed. One short edition a day, updated every two hours, with how left, center and right are telling each story.">
+<link rel="manifest" href="/rockhill.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+<meta name="theme-color" content="#17452b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KorNews">
+<meta property="og:title" content="KorNews">
+<meta property="og:description" content="The news, without the feed. One short edition a day, updated every two hours, with how left, center and right are telling each story.">
+<meta property="og:image" content="https://kornews.netlify.app/icons/share.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script>window.KN_AREA='rock-hill'</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Texturina:opsz,wght@12..72,500..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1610);--ink:light-dark(#14231a,#eef4ea);--dim:light-dark(#4c5d53,#a5b6aa);--line:light-dark(#14231a,#6b8274);--soft:light-dark(#eaf1e5,#16261c);
+--field:light-dark(#17452b,#12381f);--sea:#0d3020;--corn:#ffcb2e;--onfield:#f6f8ee;--hot:light-dark(#c03412,#ff8a66);--left:light-dark(#1d5bb8,#7fb0ff);--right:light-dark(#b92f2a,#ff8f86);--mid:light-dark(#4c5d53,#b3c2b7);--link:light-dark(#17452b,#ffcb2e);
+--disp:Texturina,"Source Serif 4",Georgia,serif;--ui:"Source Serif 4",Georgia,serif;--read:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.55 var(--read);font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.05;letter-spacing:-.008em;text-wrap:balance}h1,h2,h3,p,ul,dl,dd{margin:0}
+p{max-width:64ch}a{color:var(--link);text-underline-offset:3px}button{color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}h1:focus{outline:none}
+.in{max-width:1120px;margin:0 auto;padding-inline:max(16px,4vw)}.small{font:15px/1.45 var(--ui);color:var(--dim)}.ui{font-family:var(--ui);font-weight:700}
+.btn{font:750 17px/1.2 var(--disp);min-height:48px;padding:0 18px;border:2px solid currentColor;border-radius:0;background:none}.btn.fill,.btn[aria-pressed=true]{background:var(--corn);color:#14231a;border-color:var(--corn)}.btn:disabled{opacity:.55;cursor:default}
+h1,h2,h3,b,button,a,dt,span{font-variant-numeric:lining-nums}*{font-synthesis:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--field);color:var(--onfield)}.top .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
+.word{font:900 clamp(38px,9vw,60px)/1 var(--disp);letter-spacing:-.02em;color:var(--corn);text-decoration:none}
+.top .d{font:600 15px/1.35 var(--ui);text-align:right}
+.hero{background:var(--field);color:var(--onfield);overflow:hidden}.hero .in{padding-block:16px 4px;display:grid;gap:16px}
+.hero h1{font-size:clamp(38px,8vw,78px);line-height:1;letter-spacing:-.016em;max-width:20ch}
+.hero p{font-size:18.5px;line-height:1.5;color:#dce8d8;max-width:56ch}
+.cobrow{background:var(--sea)}.cobrow svg{display:block;width:100%;height:196px;background:var(--field)}@media(max-width:600px){.hero h1{font-size:36px}.hero p{font-size:17.5px;line-height:1.45}.hero .in{gap:12px}}.hero .cobrow p{font:750 18px/1.3 var(--disp);padding-block:14px 20px;color:var(--onfield);max-width:1120px;width:100%}
+</style>
+<header class="top"><div class="in"><a class="word" href="#today">KorNews</a><div class="d" id="when">Getting today's edition</div></div></header>
+
+
+<style>
+.rail{position:sticky;top:0;z-index:5;background:var(--sea)}.rail .in{display:flex;padding-inline:max(0px,calc(4vw - 18px))}
+.rail a{font:750 18px/1 var(--disp);color:var(--onfield);text-decoration:none;padding:18px 18px 17px;text-align:center}.rail a[aria-current]{background:var(--corn);color:#14231a}@media(max-width:600px){.rail .in{padding:0}.rail a{flex:1;padding-inline:0;font-size:17px}}
+.strip{border-bottom:3px solid var(--line)}.strip .in{display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:max(4px,calc(4vw - 12px));-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.strip .in::after{content:"";flex:0 0 40px}
+.strip a{flex:none;font:650 17px/1 var(--ui);color:var(--ink);text-decoration:none;padding:17px 12px 13px;border-bottom:5px solid transparent}.strip a[aria-current]{font-weight:700;border-color:var(--corn);background:var(--soft)}
+main{min-height:50vh}.note{background:var(--soft);font:16px/1.45 var(--ui);border-bottom:3px solid var(--line)}.note .in{padding-block:14px}
+</style>
+<nav class="rail" aria-label="Sections"><div class="in" id="rail"><a href="#today">Today</a><a href="#topics">Topics</a><a href="#local">Local</a><a href="#debate">Debate</a><a href="#saved">Saved</a></div></nav>
+<section class="hero" id="hero"><div class="in"><h1 id="day">The news, without the feed.</h1><p id="dek">One short edition each morning, updated through the day. Read it, then get on with your day.</p></div>
+<div class="cobrow"><svg id="cob" role="img" aria-label="Reading progress"></svg><p class="in" id="cobtxt">Loading stories</p></div></section>
+<nav class="strip" id="strip" aria-label="Topics"><div class="in" id="topicbar"></div></nav>
+<div class="note" id="note" hidden><div class="in" id="notetxt"></div></div>
+
+<style>
+.nums{background:var(--corn);color:#14231a;border-bottom:3px solid var(--line)}.nums .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nums .in>div{padding:20px 16px 22px;border-left:2px solid #14231a}.nums .in>div:first-child{border-left:0;padding-left:0}
+.nums b{display:block;font:850 clamp(25px,3.3vw,36px)/1.08 var(--disp);letter-spacing:-.02em;margin-block:3px 7px}.nums span{font:700 15px/1.3 var(--ui)}.nums b,.since li>b,.when dt,.beat,.since a{font-variant-numeric:lining-nums!important}.nums p{font:15px/1.4 var(--ui)}.nums a{color:inherit}
+@media(max-width:760px){.nums .in{grid-template-columns:1fr 1fr}.nums .in>div:nth-child(odd){border-left:0;padding-left:0}.nums .in>div:nth-child(n+3){border-top:2px solid #14231a}.nums .in>div:nth-child(even){padding-right:0}.nums b{font-size:26px}}
+.lead{padding-block:38px 40px}.lead a.t{color:inherit;text-decoration:none;display:block}.lead h2{font-size:clamp(35px,6.2vw,62px);line-height:1.01;letter-spacing:-.016em;margin-block:8px 16px}.lead p{font-size:19px}
+.beat{font:750 17px/1.25 var(--disp);color:var(--hot)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:2px solid var(--line)}.tri>div{padding:16px 18px 4px;border-left:1px solid var(--line);font:16.5px/1.45 var(--ui)}.tri>div:first-child{padding-left:0;border-left:0}.tri b{font:800 20px/1.2 var(--disp);color:var(--c);display:block;margin-bottom:5px}
+@media(max-width:600px){.tri{grid-template-columns:1fr}.tri>div{padding:14px 0;border-left:0}.tri>div+div{border-top:1px solid var(--line)}}
+.L{--c:var(--left)}.C{--c:var(--mid)}.R{--c:var(--right)}
+.grp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 28px;border-top:3px solid var(--line);padding-block:22px 18px}.grp>h2{font-size:32px;padding-bottom:12px}
+@media(max-width:700px){.grp{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 26px;gap:16px;padding:2px 0 22px;color:inherit;text-decoration:none}.row+.row{border-top:1px solid var(--line);padding-top:20px}.row h3{font-size:clamp(24px,3.4vw,30px);font-weight:750;line-height:1.08;margin-bottom:8px}.row:hover h3,.lead a.t:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.k{width:22px;height:27px;border-radius:10px 10px 7px 7px/14px 14px 6px 6px;background:var(--corn);margin-top:3px;box-shadow:inset -3px -4px 0 #e79c12}.read .k{background:none;box-shadow:inset 0 0 0 2px var(--dim)}.read h3,.read h2{color:var(--dim)}
+.end{background:var(--field);color:var(--onfield);margin-top:30px}.end .in{padding-block:46px;display:grid;gap:16px;justify-items:start}.end h2{font-size:clamp(34px,5.4vw,52px)}.end .row2{display:flex;flex-wrap:wrap;gap:12px}.end a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.since{border-bottom:3px solid var(--line)}.since .in{padding-block:26px 20px;display:grid;gap:12px}.since h2{font-size:28px}.since ul{margin:0;padding:0;list-style:none}.since li{padding-block:13px;border-top:1px solid var(--line)}.since li>b{font:800 18px/1.3 var(--disp);color:var(--hot);margin-right:6px}.since a{font:750 18px/1.4 var(--disp)}.since summary{font:750 17px/1.4 var(--disp);min-height:48px;display:flex;align-items:center;cursor:pointer;border-top:1px solid var(--line)}
+.quick{background:var(--corn);color:#14231a;border-block:3px solid var(--line)}.quick a{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));color:inherit;text-decoration:none}.quick a>span{font:650 15px/1.3 var(--ui);padding:14px 12px 15px;border-left:2px solid #14231a}.quick a>span:first-child{border-left:0;padding-left:0}.quick b{display:block;font:850 25px/1.1 var(--disp);letter-spacing:-.015em}
+@media(max-width:700px){.quick a{grid-template-columns:1fr 1fr}.quick a>span:nth-child(odd){border-left:0;padding-left:0}.quick a>span:nth-child(n+3){border-top:2px solid #14231a}}
+.cats{padding-block:34px 14px}@media(min-width:860px){.cats{columns:2;column-gap:64px;column-rule:1px solid var(--line)}}
+.cat{break-inside:avoid;border-top:3px solid var(--line);padding-bottom:26px}.hd{display:flex;justify-content:space-between;align-items:center;gap:14px;color:inherit;text-decoration:none;padding-block:14px 12px}.hd h2{font-size:31px}.hd span{flex:none;font:650 16px/1.3 var(--ui);color:var(--link)}.hd span::after{content:"";display:inline-block;width:8px;height:8px;border:solid currentColor;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);margin-left:7px}.hd:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.cat .row{padding-block:2px 16px}.cat .row+.row{padding-top:15px}.cat .row h3{font-size:25px}.cat .row.s h3{font-size:20.5px;line-height:1.15;margin:0}.cat .row p{font-size:17px;line-height:1.45}
+.pair{display:grid;grid-template-columns:1fr 1fr;border-top:3px solid var(--line)}.pair>a{color:inherit;text-decoration:none;padding:20px 0 30px;display:grid;gap:10px;align-content:start}.pair>a+a{border-left:1px solid var(--line);padding-left:32px}.pair>a:first-child{padding-right:32px}.pair h2{font-size:31px}.pair p{font:700 20px/1.2 var(--disp)}.pair a:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}@media(max-width:700px){.pair{grid-template-columns:1fr}.pair>a+a{border-left:0;border-top:3px solid var(--line);padding-left:0}}
+.dir{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}.dir h2{padding-bottom:12px}.dir a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;color:inherit;text-decoration:none;border-top:1px solid var(--line);padding-block:14px}.dir b{font:800 25px/1.1 var(--disp)}.dir p{grid-column:1/-1;font:16px/1.4 var(--ui);color:var(--dim)}.dir i{font:700 15px/1 var(--ui);background:var(--corn);color:#14231a;padding:6px 9px}.dir a:hover b{text-decoration:underline;text-decoration-thickness:3px}@media(max-width:700px){.dir{grid-template-columns:1fr;gap:34px}}
+.skel{padding-block:34px;display:grid;gap:14px}.skel i{height:22px;background:var(--soft)}
+</style>
+<main id="main"><div class="in skel" aria-hidden="true"><i style="width:80%;height:38px"></i><i></i><i style="width:92%"></i><i style="width:60%"></i></div></main>
+<style>.foot{border-top:3px solid var(--line);padding-block:20px calc(64px + env(safe-area-inset-bottom,0px))}</style>
+<footer class="foot"><div class="in"><p class="small">KorNews is written by Claude, an AI, from the sources linked in each story. Open the source for the full report.</p></div></footer>
+
+<style>
+.story{padding-block:24px 48px;display:grid;gap:34px;max-width:860px}.story h1{font-size:clamp(36px,6.8vw,64px);line-height:1.01;letter-spacing:-.016em;margin-block:8px 18px}.story .nut{font-size:21px;line-height:1.48}
+.story section{display:grid;gap:14px;border-top:2px solid var(--line);padding-top:20px}.story h2,.pg h2{font-size:28px}.bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.facts{padding:0;list-style:none}.facts li{padding-block:13px;border-top:1px solid var(--line)}.facts li:first-child{border-top:0;padding-top:0}.facts a,.srcs a,.tri a{font:650 15.5px/1.4 var(--ui)}
+.story .you,.you{background:var(--corn);color:#14231a;padding:24px 24px 26px;border:0;font-size:18.5px}.you h2{font-size:26px}
+.bars h3{font-size:23px}.b div{display:flex;justify-content:space-between;gap:10px;font:650 17px/1.4 var(--ui)}.b u{display:block;position:relative;height:28px;background:var(--soft);text-decoration:none;margin-top:5px}.b u i{display:block;height:100%;background:var(--link)}.b u s{position:absolute;top:-5px;bottom:-5px;width:4px;background:var(--hot)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.story .tri{border-top:0;margin-top:0}
+.cross{display:grid;border-top:1px solid var(--line);padding-top:18px}.cross h3{font-size:22px;padding-bottom:8px}.cross p{padding-block:10px}
+.when div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding-block:10px;border-top:1px solid var(--line)}.when div:first-child{border-top:0;padding-top:0}.when dt{font:750 17px/1.5 var(--disp)}
+.story .next,.next{background:var(--field);color:var(--onfield);border:0;padding:28px 24px}.story .next h2,.next h2{font-size:19px;color:var(--corn)}.next h3{font-size:clamp(27px,4.6vw,38px)}.next p{color:#dce8d8}.next label,.ask label{font:700 16.5px/1.4 var(--ui)}
+textarea,input[type=text]{width:100%;font:17px/1.5 var(--read);padding:13px 15px;border-radius:0;border:2px solid var(--line);background:var(--bg);color:var(--ink)}textarea{min-height:112px;resize:vertical}
+.ans{white-space:pre-wrap;background:var(--soft);color:var(--ink);padding:18px;overflow-wrap:anywhere}
+.srcs{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 24px}.srcs span{font:15px/1.4 var(--ui);color:var(--dim)}
+.pg{padding-block:34px 52px;display:grid;gap:26px}.pg>h1{font-size:clamp(37px,7vw,66px);line-height:1.01;letter-spacing:-.016em}
+.wx{background:var(--corn);color:#14231a;font:650 17.5px/1.45 var(--ui);border-bottom:3px solid var(--line)}.wx .in{padding-block:18px}.wx a{color:inherit}
+.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px;border-top:3px solid var(--line)}.loc article{border-bottom:1px solid var(--line);padding-block:18px 20px;display:grid;gap:6px;align-content:start}.loc h2{font-size:25px;font-weight:750;line-height:1.08}.loc a{font:650 15.5px/1.4 var(--ui)}
+.pg>.row h3,.list .row h3{font-size:clamp(25px,3.6vw,32px)}.list{border-top:3px solid var(--line);padding-top:20px}
+.seg{display:flex;border:2px solid var(--line)}.seg button{flex:1;min-height:52px;font:750 18px/1.1 var(--disp);border:0;background:none;padding:0 6px}.seg button+button{border-left:2px solid var(--line)}.seg button[aria-pressed=true]{background:var(--corn);color:#14231a}@media(max-width:420px){.seg button{font-size:16.5px;padding:0 3px}}
+.gsec{display:grid}.gsec>h2{border-top:3px solid var(--line);padding-block:14px 12px}.ev{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-block:16px 18px}.gsec>h2+.ev{border-top:0;padding-top:4px}
+.dt{background:var(--field);color:var(--onfield);text-align:center;align-self:start;padding:8px 2px 10px;font:650 15px/1.25 var(--ui)}.dt b{display:block;font:850 30px/1 var(--disp);color:var(--corn);margin-block:2px}.dt.sc{background:var(--soft);color:var(--ink)}.dt.sc b{color:inherit;font-size:27px}
+.ev h3{font-size:24px;font-weight:750;line-height:1.1}.ev .m{font:650 16px/1.4 var(--ui)}.ev p{font-size:17px;line-height:1.45}.ev>div:last-child{display:grid;gap:5px;align-content:start}.ev a{font:650 16px/1.4 var(--ui)}.ev .lk{display:flex;flex-wrap:wrap;gap:4px 18px}
+.mk{display:grid;grid-template-columns:1.12fr .9fr 1.15fr;gap:6px;margin-top:8px;max-width:420px}.mk.one{display:block;margin:0 0 0 auto}.mk button{font:650 15.5px/1.1 var(--ui);min-height:44px;padding:0 2px;white-space:nowrap;border:1.5px solid var(--line);background:none}.mk button[aria-pressed=true]{background:var(--corn);color:#14231a;border-color:var(--corn)}.mk.one button{padding:0 18px}.ev .lk{align-items:center}.city{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px}.city .btn{padding:0 4px}.gone{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-block:10px;font:16px/1.4 var(--ui);color:var(--dim)}.gone button{color:var(--ink)}
+.hid summary{font:750 18px/1.3 var(--disp);min-height:52px;display:flex;align-items:center;cursor:pointer;border-top:3px solid var(--line)}.pn{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.pn a,.lnk{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.wire.one li{grid-template-columns:1fr}.wire{padding:0;list-style:none;border-top:3px solid var(--line)}.wire li{display:grid;grid-template-columns:124px minmax(0,1fr);gap:18px;padding-block:17px;border-bottom:1px solid var(--line)}.wire b{font:750 18px/1.45 var(--disp);color:var(--hot)}.wire a{font:650 15.5px/1.4 var(--ui)}@media(max-width:520px){.wire li{grid-template-columns:1fr;gap:3px}}
+.blind{display:grid;gap:14px;border-top:3px solid var(--line);padding-top:20px}.pg .blind h2{font-size:clamp(28px,4.6vw,40px)}.blind .tag{font:800 20px/1.2 var(--disp);color:var(--c)}.B{--c:var(--hot)}
+.sidecol{display:grid;gap:16px;align-content:start}.sidecol h2{border-top:3px solid var(--line);padding-top:14px}.item{border-top:1px solid var(--line);padding-block:14px;display:grid;gap:4px}.item a.h{font:750 21px/1.2 var(--disp);text-decoration:none;color:var(--ink)}
+</style>
+
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A=(u,n,c='')=>/^https:\/\//.test(u||'')?`<a ${c} href="${E(u)}" target="_blank" rel="noopener">${E(n)}</a>`:E(n);
+const store={get(k){try{return JSON.parse(localStorage.getItem('kornews-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('kornews-'+k,JSON.stringify(v))}catch(e){}}};
+const localDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const SIDES=[['left','Left','L'],['center','Center','C'],['right','Right','R']];
+let ed=store.get('edition'),latest=ed,issues=null,guides=store.get('guides')||{},seg=store.get('seg')||{},town=store.get('town'),undo=null,from={h:'#today',n:'today'},view='',pos={},area=store.get('area')||window.KN_AREA||'charleston',ready=false,failed=false;
+// reads: {date:[ids]}, saved: {"date/id":{title,beat}}, takes: {"date/id":{t,at,title,q,v}}
+const mine={reads:store.get('reads')||{},saved:store.get('saved')||{},takes:store.get('takes')||{},marks:store.get('marks')||{}};
+
+/* topics: [address, name]; older editions used other names */
+const CATS=[['politics','Politics'],['money','Money'],['world','World'],['ai-tech','AI/Tech'],['health','Health'],['science','Science and Weather'],['sports','Sports'],['music','Music'],['movies','Movies'],['tv','TV'],['family','Schools and Family'],['good-news','Good News']];
+const OLD={Washington:'Politics','AI and tech':'AI/Tech',Tech:'AI/Tech','Science and weather':'Science and Weather',Science:'Science and Weather','Sports and culture':'Sports','Movies, TV and Music':'Movies',Home:'South Carolina'},cat=b=>OLD[b]||b,catId=n=>CATS.find(c=>c[1]===n)?.[0]||(n==='South Carolina'?'local':'today');
+const inCat=n=>ed.stories.filter(s=>cat(s.beat)===n),wireOf=n=>(ed.wire||[]).filter(w=>cat(w.beat)===n);
+const ORDER=['Politics','Money','World','South Carolina',...CATS.slice(3).map(c=>c[1])],flow=()=>{const l=ed.stories[0],r=ed.stories.slice(1),k=s=>{const i=ORDER.indexOf(cat(s.beat));return i<0?99:i};return[l,...r.map((s,i)=>[s,i]).sort((a,b)=>k(a[0])-k(b[0])||a[1]-b[1]).map(x=>x[0])]};
+
+/* everything a reader marks stays on their own device */
+const save=(k)=>store.set(k,mine[k]);
+
+const readSet=d=>new Set(mine.reads[d]||[]),rid=s=>s.rev?s.id+'~'+s.rev:s.id,tag=s=>s.rev?`<span class="beat">${s.isNew?'New':'Updated'}</span>`:'';
+function drawCob(){const s=$('cob'),cw0=s.clientWidth||700,z=cw0<600?.72:1,W=cw0/z,n=ed?.stories?.length||10,r=ed?ed.stories.filter(x=>readSet(ed.date).has(rid(x))).length:0;
+  const x0=74,x1=W-14,m=66,R=48,cw=18,cols=Math.floor((x1-x0)/cw),eat=Math.round(cols*r/n),b=[-1,-.7,-.26,.26,.7,1],f=['#ffe684','#ffd84f','#ffc928','#f3aa18','#d68a0e'];
+  const rad=t=>R*(t<.6?1:Math.sqrt(Math.max(0,1-(((t-.6)/.43)**2))));let top='',bot='';
+  for(let i=0;i<=30;i++){const t=i/30,x=x0+t*cols*cw,q=rad(t)*.8;top+=`${i?'L':'M'}${x.toFixed(1)} ${(m-q).toFixed(1)}`;bot=`L${x.toFixed(1)} ${(m+q).toFixed(1)}`+bot}
+  const cx=Math.max(W*.7,W-260);let g=`<circle cx="${cx}" cy="128" r="${Math.min(116,W*.3)}" fill="#23623d"/><path d="M0 128H${W}V196H0z" fill="#0d3020"/>${[140,153,168,184].map((y,i)=>`<path d="M${cx-118+i*26} ${y}H${cx+118-i*26}" stroke="#23623d" stroke-width="3"/>`).join('')}<g transform="translate(0 42)"><path d="${top}${bot}z" fill="#ead9a8"/>`;
+  for(let i=cols-eat;i<cols;i++){const q=rad((i+.5)/cols);for(const y of[-.45,-.1,.25,.55])g+=`<ellipse cx="${x0+i*cw+8}" cy="${m+q*y}" rx="4.5" ry="2.6" fill="#c9b077"/>`}
+  for(let i=0;i<cols-eat;i++){const q=rad((i+.5)/cols),x=x0+i*cw;for(let j=0;j<5;j++){const y=m+q*b[j],h=q*(b[j+1]-b[j]);g+=`<rect x="${x}" y="${y.toFixed(1)}" width="${cw-1.4}" height="${Math.max(2,h-1.4).toFixed(1)}" rx="5.5" fill="${f[j]}"/>`;if(j==1||j==2)g+=`<ellipse cx="${x+6}" cy="${(y+h*.3).toFixed(1)}" rx="3.4" ry="2.2" fill="#fff" opacity=".55"/>`}}
+  g+=`<path d="M-10 66C14 2 92-8 196 12 132 26 90 42 66 66z" fill="#5c9a3d"/><path d="M-10 66C10 132 104 144 214 122 140 108 92 92 64 66z" fill="#3b7a2e"/><path d="M-20 52C20 26 78 34 136 64 84 76 34 98-20 92z" fill="#82bf57"/><path d="M-20 74C30 58 82 58 136 64" fill="none" stroke="#5c9a3d" stroke-width="2.5"/>`;
+  s.style.height=196*z+'px';s.setAttribute('viewBox',`0 0 ${W} 196`);s.innerHTML=g+'</g>';s.setAttribute('aria-label',`${r} of ${n} stories read`);
+  if(ed)$('cobtxt').textContent=r>=n?'Cob\u2019s clean. You\u2019re caught up.':r?`${r} of ${n} read. ${n-r} to go.`:`${n} stories, about ${ed.minutes||5} minutes. Every one you read takes a bite.`}
+
+const first=t=>{const s=String(t||''),re=/[.?!]['"’”)]?\s+(?=[A-Z0-9'"“$])/g;let m;while(m=re.exec(s))if(!/(?:^|[\s(])(?:U\.S|U\.N|U\.K|D\.C|[ap]\.m|Mr|Ms|Mrs|Dr|St|Sen|Rep|Gov|Gen|No|vs|Jr|[A-Z])$/.test(s.slice(0,m.index)))return s.slice(0,m.index)+m[0].trimEnd();return s};
+function rowHTML(s,i,full){const r=readSet(ed.date).has(rid(s)),big=full||!i;return`<a class="row ${r?'read':''} ${big?'':'s'}" data-s="${E(rid(s))}" href="#story-${E(s.id)}"><span>${tag(s)}<h3>${E(s.title)}</h3>${big?`<p>${E(full?s.nut:first(s.nut))}</p>`:''}</span><span class="k" role="img" aria-label="${r?'Read':'Not read yet'}"></span></a>`}
+const line=(h,html)=>`<a class="row" style="grid-template-columns:1fr" href="${h}"><span>${html}</span></a>`;
+function catHTML([id,n]){const ss=inCat(n).filter(s=>s!==ed.stories[0]),w=wireOf(n),g=nextUp(id),more=Math.max(0,ss.length-3)+w.length-(ss.length||g?0:1);if(!ss.length&&!w.length&&!g)return'';
+  return`<section class="cat"><a class="hd" href="#${id}"><h2>${E(n)}</h2><span>${{music:'Shows and albums',movies:'What\u2019s playing',tv:'What\u2019s on'}[id]||(more>0?more+' more':'See all')}</span></a>${ss.slice(0,3).map((s,i)=>rowHTML(s,i)).join('')}${g}${ss.length||g||!w.length?'':line('#'+id,`<p>${E(w[0].t)}</p>`)}</section>`}
+function near(){const a=here(),ss=inCat('South Carolina').filter(s=>s!==ed.stories[0]);return a||ss.length?`<section class="cat"><a class="hd" href="#local"><h2>Local</h2><span>${E(a?.name||'South Carolina')}</span></a>${ss.map((s,i)=>rowHTML(s,i)).join('')}${(a?.items||[]).slice(0,2).map(x=>line('#local',`<span class="beat">${E(x.p)}</span><h3 style="font-size:20.5px;line-height:1.15;margin:0">${E(x.title)}</h3>`)).join('')}</section>`:''}
+function today(){const l=ed.stories[0],known=new Set(ORDER),odd=ed.stories.slice(1).filter(s=>!known.has(cat(s.beat))),r=readSet(ed.date).has(rid(l)),up=ed.updates||[],upHTML=u=>`<li><b class="ui">${E(u.at)}</b> ${E(u.t)}${(u.ids||[]).map(i=>ed.stories.find(x=>x.id===i)).filter(Boolean).map(x=>`<br><a href="#story-${E(x.id)}">${E(x.title)}</a>`).join('')}</li>`;
+  return`${up.length?`<section class="since"><div class="in"><h2>Since this morning</h2><ul>${upHTML(up[0])}</ul>${up.length>1?`<details><summary>Earlier today</summary><ul>${up.slice(1).map(upHTML).join('')}</ul></details>`:''}</div></section>`:''}
+  <div class="in"><article class="lead ${r?'read':''}" data-s="${E(rid(l))}"><a class="t" href="#story-${E(l.id)}"><span class="beat">${E(cat(l.beat))}</span><h2>${E(l.title)}</h2><p>${E(l.nut)}</p></a>
+  ${l.sides?`<div class="tri">${SIDES.filter(x=>l.sides[x[0]]).map(([k,n,c])=>`<div class="${c}"><b>From the ${n.toLowerCase()}</b>${E(first(l.sides[k].t))}</div>`).join('')}</div>`:''}</article></div>
+  <section class="quick" aria-label="Key numbers"><div class="in"><a href="#money">${(ed.numbers||[]).map(n=>`<span>${E(n.label)}<b>${E(n.value)}</b></span>`).join('')}</a></div></section>
+  <div class="in"><div class="cats">${CATS.slice(0,3).map(catHTML).join('')}${near()}${CATS.slice(3).map(catHTML).join('')}${odd.length?`<section class="cat"><div class="hd"><h2>More</h2></div>${odd.map((s,i)=>rowHTML(s,i)).join('')}</section>`:''}</div>
+  <div class="pair"><a href="#blind-spots"><h2>What your feed skipped</h2>${(ed.blind||[]).map(b=>`<p>${E(b.title)}</p>`).join('')||'<p>No clear blind spot today</p>'}</a><a href="#debate"><h2>Today\u2019s debate</h2><p>${E(ed.debate?.q||'No debate today')}</p></a></div></div>
+  <section class="end"><div class="in"><h2>That's the edition.</h2><p>Nothing loads below this. KorNews checks again every two hours and flags only what moved.</p><div class="row2"><a class="btn" href="#topics">Browse the topics</a></div></div></section>`}
+const nums=()=>`<section class="nums" aria-label="Key numbers"><div class="in">${(ed.numbers||[]).map(n=>`<div><span>${E(n.label)}</span><b>${E(n.value)}</b><p>${E(n.note)} ${A(n.u,'Source')}</p></div>`).join('')}</div></section>`;
+
+/* the directory, and one page per topic */
+function topics(){const row=([id,n])=>{const ss=inCat(n),un=ss.filter(s=>!readSet(ed.date).has(rid(s))).length,g=guides[id]&&!ss.length;return`<a href="#${id}"><b>${E(n)}</b>${un?`<i>${un} unread</i>`:''}<p>${E(ss[0]?.title||(g&&{music:'Shows, festivals and new albums',movies:'In theaters and streaming',tv:'New and returning shows'}[id])||first(wireOf(n)[0]?.t)||'Quiet today')}</p></a>`};
+  return`<div class="in pg"><h1 tabindex="-1">Topics</h1><div class="dir"><section><h2>News</h2>${CATS.slice(0,6).map(row).join('')}</section><section><h2>Life</h2>${CATS.slice(6).map(row).join('')}</section></div><div class="dir"><section><h2>Also here</h2><a href="#blind-spots"><b>What your feed skipped</b><p>Stories one side, or nearly everyone, is barely covering</p></a><a href="#wire"><b>All quick hits</b><p>Every short item, sorted by topic</p></a></section></div></div>`}
+const hits=(n,h=1)=>{const w=wireOf(n);return w.length?`<section>${h?'<h2 style="padding-bottom:12px">Quick hits</h2>':''}<ul class="wire one">${w.map(x=>`<li><p>${E(x.t)} ${A(x.u,x.n)}</p></li>`).join('')}</ul></section>`:''};
+const news=n=>{const ss=inCat(n),q=(ed.quiet||[]).find(x=>cat(x.beat)===n);return`${ss.length?`<div class="list">${ss.map((s,i)=>rowHTML(s,i,1)).join('')}</div>`:q?`<p>${E(q.t)}</p>`:''}${hits(n,ss.length)}${ss.length||wireOf(n).length?'':'<p>Nothing big today.</p>'}`};
+function topic(id){const i=CATS.findIndex(c=>c[0]===id),n=CATS[i][1],p=CATS[(i+11)%12],x=CATS[(i+1)%12],G=GUIDE[id],T=G&&[...G,['news','News']],on=T&&(T.some(y=>y[0]===seg[id])?seg[id]:T[0][0]);
+  return`${id==='money'?nums():''}<div class="in pg"><h1 tabindex="-1">${E(n)}</h1>${T?`<div class="seg" role="group" aria-label="Choose a list">${T.map(y=>`<button data-seg="${y[0]}" aria-pressed="${y[0]===on}">${y[1]}</button>`).join('')}</div>${on==='news'?news(n):guideHTML(id,on)}`:news(n)}<div class="pn"><a class="btn" href="#${p[0]}">${E(p[1])}</a><a class="btn fill" href="#${x[0]}">Next: ${E(x[1])}</a></div></div>`}
+
+/* music, movies and TV calendars */
+const GUIDE={music:[['shows','Shows'],['festivals','Festivals'],['albums','Albums']],movies:[['theaters','In theaters'],['streaming','Streaming']],tv:[['shows','Shows']]},TOWNS=['Charleston','Charlotte','Atlanta'];
+const D=d=>{const[y,m,x]=String(d).split('-').map(Number);return new Date(y,m-1,x)},wd=d=>D(d).toLocaleDateString('en-US',{weekday:'short'}),mo=d=>D(d).toLocaleDateString('en-US',{month:'short'}),md=d=>mo(d)+' '+D(d).getDate(),span=x=>x.end&&x.end!==x.date?(mo(x.date)===mo(x.end)?md(x.date)+' to '+D(x.end).getDate():md(x.date)+' to '+md(x.end)):wd(x.date)+', '+md(x.date);
+const block=x=>`<div class="dt">${wd(x.date)}<b>${D(x.date).getDate()}</b>${mo(x.date)}</div>`,myTown=()=>town||(area==='rock-hill'?'Charlotte':'Charleston'),ahead=a=>(a||[]).filter(x=>(x.end||x.date)>=localDay()).sort((p,q)=>p.date<q.date?-1:1),isNew=x=>x.added&&(D(localDay())-D(x.added))<5*864e5;
+const mkey=(g,x,v)=>g+':'+(v==='no'&&x.show?x.show:x.id),markOf=(g,x)=>x.show&&mine.marks[g+':'+x.show]?.v==='no'?'no':mine.marks[g+':'+x.id]?.v;
+const find=(g,id)=>Object.values(guides[g]||{}).filter(Array.isArray).flat().find(x=>x.id===id);
+function mk(g,x){const v=markOf(g,x),o=g==='music'?[['want','Save']]:[['want','Watchlist'],['seen','Seen it'],['no','Not for me']];return`<div class="mk ${g==='music'?'one':''}">${o.map(([k,n])=>`<button data-mark="${k}" data-g="${g}" data-id="${E(x.id)}" aria-pressed="${v===k}">${v===k&&g==='music'?'Saved':n}</button>`).join('')}</div>`}
+const newTag=x=>isNew(x)?'<span class="beat">Just added</span>':'';
+const showRow=(x,all)=>`<article class="ev">${block(x)}<div>${newTag(x)}<h3>${E(x.artist)}</h3><p class="m">${E(x.venue)}${all||x.city!==x.area?', '+E(x.city):''}${x.end&&x.end!==x.date?'. Through '+md(x.end):''}${x.price&&!all?'. '+E(x.price):''}</p>${x.with&&!all||x.t?`<p>${x.with&&!all?'With '+E(x.with)+'. ':''}${E(x.t||'')}</p>`:''}<div class="lk">${A(x.u,x.n)}${mk('music',x)}</div></div></article>`;
+const festRow=x=>`<article class="ev">${block(x)}<div>${newTag(x)}<h3>${E(x.name)}</h3><p class="m">${span(x)}. ${E(x.place)}</p><p>${E(x.t)}</p><div class="lk">${A(x.u,x.n)}${mk('music',x)}</div></div></article>`;
+const albumRow=x=>`<article class="ev">${block(x)}<div><h3>${E(x.artist)}</h3><p class="m">${E(x.title)}. ${E(x.kind)}</p>${x.t?`<p>${E(x.t)}</p>`:''}<div class="lk">${A(x.u,x.n)}${mk('music',x)}</div></div></article>`;
+const noteRow=x=>`<article class="ev" style="grid-template-columns:1fr"><div>${newTag(x)}<h3>${E(x.artist||(x.date?span(x)+(x.time?', '+x.time:''):''))}</h3>${x.artist&&x.date?`<p class="m">${span(x)}</p>`:''}<p>${E(x.t)}</p><div class="lk">${A(x.u,x.n)}</div></div></article>`;
+const name=x=>x.title||x.name||x.artist;
+function filmRow(g,x){const v=markOf(g,x),out=x.date<=localDay();if(v==='seen'||v==='no')return undo===g+x.id?`<div class="gone"><span>${E(name(x))}: ${v==='seen'?'marked seen':'won\u2019t show again'}</span><button class="btn" data-undo="${E(x.id)}" data-g="${g}">Undo</button></div>`:'';
+  return`<article class="ev">${out&&x.score?`<div class="dt sc">Critics<b>${E(String(x.score.v).replace(/ out of 100/,''))}</b></div>`:block(x)}<div><h3>${E(x.title)}</h3><p class="m">${[x.on,x.season,x.genre||x.kind].filter(Boolean).map(E).join('. ')}</p>${x.t?`<p>${E(x.t)}</p>`:''}<p>${E(x.who||'')}${x.drop?' '+E(x.drop)+'.':''}</p><div class="lk">${A(x.trailer||'https://www.youtube.com/results?search_query='+encodeURIComponent(x.title+(x.season&&/Season/.test(x.season)?' '+x.season:'')+' official trailer'),'Trailer')}${x.score?A(x.score.u,(out?'':x.score.v+' ')+x.score.n):''}${A(x.u,x.n)}</div>${mk(g,x)}</div></article>`}
+const gsec=(h,a)=>{const b=a.filter(Boolean).join('');return b?`<section class="gsec"><h2>${h}</h2>${b}</section>`:''};
+const bigJam=g=>{const n=new Set((g.tours||[]).map(x=>x.artist));return ahead(g.shows).filter(x=>n.has(x.artist))};
+function guideHTML(id,on){const g=guides[id];if(!g)return'<p>The calendar is loading.</p>';let h='';
+  if(id==='music'&&on==='shows'){const mt=myTown(),all=ahead(g.shows).filter(x=>x.area===mt),ms=[...new Set(all.map(x=>x.date.slice(0,7)))];
+    h=`${gsec('Jam bands coming close',bigJam(g).map(x=>showRow(x,1)))}<div class="city" role="group" aria-label="Choose a city">${TOWNS.map(a=>`<button class="btn" data-town="${a}" aria-pressed="${a===mt}">${a}</button>`).join('')}</div>${gsec('Going on sale',ahead(g.sales).map(noteRow))}${ms.map(m=>gsec(D(m+'-01').toLocaleDateString('en-US',{month:'long'}),all.filter(x=>x.date.startsWith(m)).map(x=>showRow(x)))).join('')||'<p>No shows on the calendar for this city yet.</p>'}${gsec('Watch from home',ahead(g.streams).map(noteRow))}${gsec('Jam bands on the road',(g.tours||[]).map(noteRow))}`}
+  else if(on==='festivals')h=['Within a day\'s drive','Jam festivals','Big national'].map(k=>gsec(k,ahead(g.festivals).filter(x=>x.group===k).map(festRow))).join('');
+  else if(on==='albums'){const t=localDay(),a=[...(g.albums||[])].sort((p,q)=>p.date<q.date?-1:1);h=gsec('Coming up',a.filter(x=>x.date>t).map(albumRow))+gsec('Out now',a.filter(x=>x.date<=t).reverse().map(albumRow))}
+  else{const t=localDay(),a=[...(g[on]||[])].sort((p,q)=>p.date<q.date?-1:1),hid=a.filter(x=>['seen','no'].includes(markOf(id,x))&&undo!==id+x.id);
+    h=gsec(on==='theaters'?'Playing now':on==='streaming'?'Ready to watch':'On now',a.filter(x=>x.date<=t).reverse().map(x=>filmRow(id,x)))+gsec('Coming up',a.filter(x=>x.date>t).map(x=>filmRow(id,x)))+(hid.length?`<details class="hid"><summary>Hidden by you (${hid.length})</summary>${hid.map(x=>`<div class="gone"><span>${E(x.title)}: ${markOf(id,x)==='seen'?'seen':'not for me'}</span><button class="btn" data-undo="${E(x.id)}" data-g="${id}">Bring back</button></div>`).join('')}</details>`:'')}
+  return h+(g.updated?`<p class="small">Calendar updated ${md(g.updated)}. Your marks are private to you.</p>`:'')}
+function nextUp(id){const g=guides[id];if(!g)return'';const ok=x=>!['seen','no'].includes(markOf(id,x)),t=localDay(),up=a=>(a||[]).filter(x=>x.date>=t&&ok(x)).sort((p,q)=>p.date<q.date?-1:1);let a=[];
+  if(id==='music'){const f=ahead(g.shows).find(x=>x.area===myTown()),j=bigJam(g).find(x=>x!==f);a=[f,j].filter(Boolean).map(x=>[x,x.artist,x.venue+(x.city!==myTown()?', '+x.city:'')])}else if(id==='movies')a=[...up(g.theaters).filter(x=>x.kind!=='Acclaimed').slice(0,1).map(x=>[x,x.title,'In theaters']),...up(g.streaming).slice(0,1).map(x=>[x,x.title,x.on])];else if(id==='tv')a=up(g.shows).slice(0,2).map(x=>[x,x.title,x.on]);
+  return a.map(([x,n,w])=>line('#'+id,`<span class="beat">${wd(x.date)}, ${md(x.date)}</span><h3 style="font-size:20.5px;line-height:1.15;margin:0">${E(n)}</h3><p>${E(w)}</p>`)).join('')}
+
+const bars=b=>!b?'':`<section class="bars"><h3>${E(b.title)}</h3>${b.items.map(i=>`<div class="b"><div><span>${E(i.label)}</span><span>${i.note?E(i.note):E(Number(i.value).toLocaleString('en-US'))+E(b.unit||'')}</span></div><u><i style="width:${Math.min(100,100*i.value/i.max)||0}%"></i>${i.mark?`<s style="left:${Math.min(100,100*i.mark/i.max)||0}%"></s>`:''}</u></div>`).join('')}<p class="small">${b.items.some(i=>i.mark)?'The vertical line is the number needed. ':''}${E(b.note)} ${A(b.u,'Source')}</p></section>`;
+const takeBox=(key,label)=>`<label for="take">${E(label)}</label><textarea id="take" data-key="${E(key)}" placeholder="Only you can see this. It stays on this device.">${E(mine.takes[key]?.t||'')}</textarea><span class="small" id="saved" style="color:inherit" role="status"></span>`;
+function story(s){const fl=flow(),nx=fl[fl.indexOf(s)+1],key=ed.date+'/'+s.id,sv=!!mine.saved[key];
+  return`<article class="in story" data-key="${E(key)}"><header><div class="bar"><a class="btn lnk" href="${E(from.h)}">Back to ${E(from.n)}</a><button class="btn" id="keep" aria-pressed="${sv}">${sv?'Saved':'Save'}</button></div><p class="beat" style="margin-top:20px">${E(cat(s.beat))}</p><h1 tabindex="-1">${E(s.title)}</h1><p class="nut">${E(s.nut)}</p></header>${s.rev&&s.changed?`<section class="bars" style="gap:6px"><h3>${s.isNew?'New today':'What changed'}${s.at?', '+E(s.at):''}</h3><p>${E(s.changed)}</p></section>`:''}
+  <section><h2>The simple version</h2>${(s.simple||[]).map(p=>`<p>${E(p)}</p>`).join('')}</section>${bars(s.bars)}
+  <section><h2>What's on the record</h2><ul class="facts">${(s.facts||[]).map(f=>`<li>${E(f.t)} ${(f.s||[]).map(n=>s.sources[n]?A(s.sources[n].u,s.sources[n].n):'').join(', ')}</li>`).join('')}</ul></section>
+  ${s.you?`<section class="you"><h2>Why it reaches you</h2><p>${E(s.you)}</p></section>`:''}
+  ${s.sides||s.agree||s.cross?.length||s.disclosure?`<section><h2>How it's being told</h2>${s.sides?`<div class="tri" style="margin-top:4px">${SIDES.filter(x=>s.sides[x[0]]).map(([k,n,c])=>`<div class="${c}"><b>From the ${n.toLowerCase()}</b><p>${E(s.sides[k].t)}</p><p style="margin-top:6px">${(s.sides[k].links||[]).map(l=>A(l.u,l.n)).join('<br>')}</p></div>`).join('')}</div>`:s.agree?`<p>${E(s.agree)}</p>`:''}
+  ${s.cross?.length?`<div class="cross"><h3>Breaking from their own side</h3>${s.cross.map(c=>`<p><b class="ui">${E(c.who)}</b> ${E(c.t)} ${A(c.u,'Read it')}</p>`).join('')}</div>`:''}${s.disclosure?`<p class="small">${E(s.disclosure)}</p>`:''}</section>`:''}
+  ${s.unknown?.length||s.watch?.length?`<div class="two">${s.unknown?.length?`<section style="align-content:start"><h2>Still unknown</h2>${s.unknown.map(u=>`<p>${E(u)}</p>`).join('')}</section>`:''}${s.watch?.length?`<section style="align-content:start"><h2>What to watch</h2><dl class="when">${s.watch.map(w=>`<div><dt>${E(w.when)}</dt><dd>${E(w.what)}</dd></div>`).join('')}</dl></section>`:''}</div>`:''}
+  ${s.next_level?`<section class="next"><h2>Next level</h2><h3>${E(s.next_level.q)}</h3><p>${E(s.next_level.t)}</p>${takeBox(key,'Your take')}</section>`:''}
+  <section><h2>Sources</h2><ul class="srcs">${(s.sources||[]).map(x=>`<li>${A(x.u,x.n)}<br><span>${E(x.lean)}</span></li>`).join('')}</ul><p class="small">Lean labels are a rough guide to the outlet, not a verdict on the article.</p></section>
+  <div>${nx?`<a class="btn fill" style="display:inline-flex;align-items:center;text-decoration:none;min-height:52px;padding-block:8px" href="#story-${E(nx.id)}">Next: ${E(nx.title)}</a>`:`<a class="btn fill" style="display:inline-flex;align-items:center;text-decoration:none" href="#today">That was the last one. Back to today</a>`}</div></article>`}
+
+const here=()=>(ed.local||[]).find(a=>a.id===area)||(ed.local||[])[0];
+function setArea(a){if((ed.local||[]).some(x=>x.id===a)){area=a;store.set('area',a);return true}return false}
+function local(){const a=here();if(!a)return`<div class="in pg"><h1 tabindex="-1">Local news</h1><p>This edition has no local section.</p></div>`;
+  return`${a.weather?`<section class="wx"><div class="in"><p>${E(a.weather.t)} ${A(a.weather.u,a.weather.n)}</p></div></section>`:''}<div class="in pg"><h1 tabindex="-1">${E(a.name)}</h1><div class="chips" role="group" aria-label="Choose your area">${ed.local.map(x=>`<button class="btn" data-area="${E(x.id)}" aria-pressed="${x.id===a.id}">${E(x.name)}</button>`).join('')}</div><p class="small">Covers ${E(a.covers)}. This device remembers your pick.</p><div class="loc">${a.items.map(x=>`<article><span class="beat">${E(x.p)}${x.at?', new at '+E(x.at):''}</span><h2>${E(x.title)}</h2><p>${E(x.t)} ${A(x.u,x.n)}</p></article>`).join('')}</div>${inCat('South Carolina').length||wireOf('South Carolina').length?`<h2 style="margin-top:12px">Across South Carolina</h2>${news('South Carolina')}`:''}</div>`}
+function wire(){return`<div class="in pg"><h1 tabindex="-1">Quick hits</h1><p>Smaller stories, a line or two each.</p>${ORDER.filter(n=>wireOf(n).length).map(n=>`<section><h2 style="padding-bottom:12px"><a href="#${catId(n)}" style="color:inherit;text-decoration:none">${E(n)}</a></h2>${hits(n,0)}</section>`).join('')}</div>`}
+function blind(){const lab={left:['L','Thin on the left'],right:['R','Thin on the right'],both:['B','Thin almost everywhere']};
+  return`<div class="in pg"><h1 tabindex="-1">What your feed probably skipped</h1><p>Real stories that one side, or nearly everyone, is barely covering today.</p>${(ed.blind||[]).map(b=>{const[c,l]=lab[b.thin]||lab.both;return`<article class="blind ${c}"><span class="tag">${l}</span><h2>${E(b.title)}</h2><p>${E(b.t)}</p><p><b class="ui">Why it matters.</b> ${E(b.why)}</p><p class="small">${E(b.basis)} ${A(b.u,b.n||'Read it')}</p></article>`}).join('')||'<p>No clear blind spot turned up today.</p>'}</div>`}
+function debate(){const d=ed.debate;if(!d)return`<div class="in pg"><h1 tabindex="-1">No debate today</h1><p>Nothing in the news split cleanly enough to argue fairly.</p></div>`;const key=ed.date+'/debate',v=mine.takes[key]?.v;
+  const col=(t,a)=>`<section class="sidecol"><h2>${t}</h2>${a.map(x=>`<p>${E(x.t)} ${x.u?A(x.u,x.n):''}</p>`).join('')}</section>`;
+  return`<div class="in pg" style="max-width:980px"><h1 tabindex="-1">${E(d.q)}</h1><div class="two">${col('The case for yes',d.yes)}${col('The case for no',d.no)}</div><section class="you"><h2>What it turns on</h2><p>${E(d.turns)}</p></section>
+  <section class="next" style="display:grid;gap:12px"><h2>Where do you land?</h2><div class="chips">${['Yes','No','Torn'].map(x=>`<button class="btn" data-vote="${x}" aria-pressed="${v===x}">${x}</button>`).join('')}</div>${takeBox(key,'Say why, in a sentence or two')}</section></div>`}
+function saved(){const sv=Object.entries(mine.saved).sort((a,b)=>a[0]<b[0]?1:-1),tk=Object.entries(mine.takes).filter(x=>x[1].t||x[1].v).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
+  const h=k=>{const[d,i]=k.split('/');return i==='debate'?`#debate-${d}`:`#story-${i}-on-${d}`};
+  return`<div class="in pg"><h1 tabindex="-1">Your shelf</h1><div class="two">${shelf('Your watchlist',['movies','tv'],'Tap Watchlist on any movie or show and it waits here.')}${shelf('Music you saved',['music'],'Tap Save on a concert, festival or album and it waits here.')}</div><div class="two"><section class="sidecol"><h2>Saved stories</h2>${sv.map(([k,x])=>`<div class="item"><a class="h" href="${E(h(k))}">${E(x.title)}</a><span class="small">${E(k.split('/')[0])}, ${E(cat(x.beat))}</span></div>`).join('')||'<p>Tap Save on any story and it waits here.</p>'}</section>
+  <section class="sidecol"><h2>Your takes</h2>${tk.map(([k,x])=>`<div class="item"><a class="h" href="${E(h(k))}">${E(x.title)}</a>${x.v?`<span class="small">You said ${E(x.v.toLowerCase())}</span>`:''}<p>${E(x.t)}</p><span class="small">${E(k.split('/')[0])}</span></div>`).join('')||'<p>Your answers to the Next level questions build up here, so you can see how your thinking moves.</p>'}</section></div>
+  <section class="sidecol"><h2>Back issues</h2><div id="issues">${issuesHTML()}</div></section></div>`}
+const shelf=(h,gs,none)=>{const a=Object.entries(mine.marks).filter(([k,m])=>m.v==='want'&&gs.includes(k.split(':')[0])&&!(m.c==='show'&&m.d<localDay())).sort((p,q)=>(p[1].d||'')<(q[1].d||'')?-1:1);return`<section class="sidecol"><h2>${h}</h2>${a.map(([k,m])=>`<div class="item"><a class="h" href="#${k.split(':')[0]}">${E(m.t)}</a><span class="small">${m.d?wd(m.d)+', '+md(m.d):''}${m.w?(m.d?'. ':'')+E(m.w):''}</span></div>`).join('')||`<p>${none}</p>`}</section>`};
+const issuesHTML=()=>issues?issues.map(e=>`<div class="item"><a class="h" href="#day-${E(e.date)}">${E(e.headline)}</a><span class="small">${E(e.label)}</span></div>`).join('')||'<p>No editions yet.</p>':'<p>Loading past editions</p>';
+async function loadIssues(){if(issues)return;try{issues=await pull('index.json');if(!issues)throw 0;if($('issues'))$('issues').innerHTML=issuesHTML()}catch(e){if($('issues'))$('issues').innerHTML='<p>Past editions could not load. Try again in a moment.</p>'}}
+const past={};
+async function openDay(d){if(ed?.date===d)return true;if(latest?.date===d){ed=latest;return true}const e=past[d]||(past[d]=await pull('editions/'+d+'.json'));if(e?.stories){ed=e;return true}return false}
+
+let lastHash=null;
+async function route(keep){let h=location.hash.slice(1)||'today',m;
+  if(!ed){if(failed)$('main').innerHTML='<div class="in pg"><h1>KorNews couldn\u2019t reach its stories</h1><p>Reload the page. If it keeps happening, check your internet connection and try again in a minute.</p></div>';else if(ready)$('main').innerHTML='<div class="in pg"><h1>The first edition is on its way</h1><p>Stories show up here as soon as it\u2019s written.</p></div>';return}
+  if(m=h.match(/^(?:(story-.+)-on|day|debate)-(\d{4}-\d\d-\d\d)$/)){const ok=await openDay(m[2]);if(ok)h=m[1]||(h.startsWith('day')?'today':'debate');else if(!ready)return}
+  if((m=h.match(/^(local-)?(charleston|rock-hill)$/))&&setArea(m[2]))h=m[1]?'local':'today';
+  const s=h.startsWith('story-')&&ed.stories.find(x=>'story-'+x.id===h),isCat=CATS.some(c=>c[0]===h),v=s?'story':isCat||['today','topics','local','wire','blind-spots','debate','saved'].includes(h)?h:'today',was=view;
+  if(v==='today'&&!location.hash.startsWith('#day')&&lastHash!==null&&!keep&&latest)ed=latest;if(!keep)undo=null;const old=ed.date!==latest?.date;
+  if(!s)from={h:location.hash||'#today',n:isCat?CATS.find(c=>c[0]===h)[1]:{today:old?'that day':'today',topics:'topics',local:'local news',wire:'quick hits','blind-spots':'blind spots',debate:'the debate',saved:'your shelf'}[v]};
+  $('main').innerHTML=s?story(s):isCat?topic(h):{today,topics,local,wire,'blind-spots':blind,debate,saved}[v]();
+  $('hero').hidden=v!=='today';$('strip').hidden=!(v==='today'||isCat);$('day').textContent=ed.headline;$('dek').textContent=ed.dek;$('when').innerHTML=`${E(ed.label)}${ed.checked?'<br>Checked '+E(ed.checked):ed.published?'<br>'+E(ed.published):''}`;
+  const tab=x=>['today','local','debate','saved'].includes(x)?x:'topics',lit=(q,x)=>document.querySelectorAll(q).forEach(a=>a.getAttribute('href')==='#'+x?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));lit('#rail a',s?(from.h.startsWith('#day')?'today':tab(from.h.slice(1).replace(/^(local-)?(charleston|rock-hill)$/,'today'))):tab(v));lit('#topicbar a',h);
+  if(isCat&&!keep){const b=$('topicbar'),a=b.querySelector('[aria-current]');if(a)b.scrollLeft=a.offsetLeft-b.offsetLeft-b.clientWidth/2+a.offsetWidth/2}
+  const late=!old&&ed.date<localDay();$('note').hidden=!(old||late);
+  if(old)$('notetxt').innerHTML=`You're reading the edition from ${E(ed.label)}. <a href="#today">Go to the latest</a>`;else if(late)$('notetxt').textContent=`Today's edition isn't in yet. This one is from ${ed.label}.`;
+  if(s&&!readSet(ed.date).has(rid(s))){mine.reads[ed.date]=[...(mine.reads[ed.date]||[]),rid(s)];const ks=Object.keys(mine.reads).sort();while(ks.length>45)delete mine.reads[ks.shift()];save('reads')}
+  if(v==='today')drawCob();if(v==='saved')loadIssues();
+  const now=location.hash||'#today';view=now;if(lastHash!==null&&lastHash!==location.hash){scrollTo(0,!s&&was.startsWith('#story')?pos[now]||0:0);document.querySelector('main h1')?.focus({preventScroll:true})}lastHash=location.hash}
+try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('scroll',()=>{if(view===(location.hash||'#today'))pos[view]=scrollY},{passive:true});
+
+const cur=()=>{const k=document.querySelector('main [data-key]')?.dataset.key,id=k?.split('/')[1];return{k,s:id==='debate'?null:ed.stories.find(x=>x.id===id)}};
+function setTake(patch,wait){const{k,s}=cur();if(!k)return;mine.takes[k]={...(mine.takes[k]||{}),title:s?s.title:ed.debate.q,q:s?s.next_level?.q:ed.debate.q,...patch,at:Date.now()};if(!mine.takes[k].t&&!mine.takes[k].v)delete mine.takes[k];save('takes',wait);$('saved').textContent='Saved'}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  const h0=(location.hash||'#today').slice(1);
+  if(t.dataset.seg){seg[h0]=t.dataset.seg;store.set('seg',seg);undo=null;route(true);document.querySelector(`[data-seg="${seg[h0]}"]`)?.focus({preventScroll:true})}
+  else if(t.dataset.town){town=t.dataset.town;store.set('town',town);route(true);document.querySelector(`[data-town="${town}"]`)?.focus({preventScroll:true})}
+  else if(t.dataset.mark){const g=t.dataset.g,x=find(g,t.dataset.id),v=t.dataset.mark;if(!x)return;const on=markOf(g,x)===v;delete mine.marks[mkey(g,x,'want')];if(!on)mine.marks[mkey(g,x,v)]={v,t:name(x)+(g==='music'&&x.artist&&x.title?', '+x.title:''),d:x.date,w:x.venue?x.venue+', '+x.city:x.place||x.on||(g==='music'?'Album':'In theaters'),c:x.venue?'show':'',at:Date.now()};
+    save('marks');undo=!on&&v!=='want'?g+x.id:null;route(true);document.querySelector(undo?`[data-undo="${CSS.escape(x.id)}"]`:`[data-mark="${v}"][data-id="${CSS.escape(x.id)}"]`)?.focus({preventScroll:true})}
+  else if(t.dataset.undo){const g=t.dataset.g,x=find(g,t.dataset.undo);if(x){delete mine.marks[g+':'+x.id];if(x.show)delete mine.marks[g+':'+x.show];save('marks');undo=null;route(true)}}
+  else if(t.dataset.area){setArea(t.dataset.area);if(location.hash!=='#local'){location.hash='#local'}else{route(true);document.querySelector(`[data-area="${area}"]`)?.focus()}}
+  else if(t.dataset.vote){const now=t.getAttribute('aria-pressed')==='true'?'':t.dataset.vote;document.querySelectorAll('[data-vote]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vote===now));setTake({v:now})}
+  else if(t.id==='keep'){const{k,s}=cur();if(mine.saved[k])delete mine.saved[k];else mine.saved[k]={title:s.title,beat:cat(s.beat)};save('saved');const on=!!mine.saved[k];t.setAttribute('aria-pressed',on);t.textContent=on?'Saved':'Save'}
+});
+document.addEventListener('input',e=>{if(e.target.id==='take')setTake({t:e.target.value},900)});
+addEventListener('hashchange',()=>route());
+const ro=new ResizeObserver(()=>{if(!$('hero').hidden)drawCob()});
+
+/* The news lives in this site's GitHub repo, so a news update never needs a new version of the site.
+   live/ is the same file passed through this site, and data/ is the copy from the day the site was published. */
+const RAW='https://raw.githubusercontent.com/KornEatsPython/kornews/main/data/';
+async function pull(p){for(const b of[RAW,'/live/','/data/']){try{const r=await fetch(b+p,{cache:'no-cache',signal:AbortSignal.timeout?.(9000)});if(r.ok)return await r.json()}catch(e){}}return null}
+const stamp=x=>x?.saved||x?.date||'';
+let busy=false,at=0;
+async function refresh(){if(busy)return;busy=true;at=Date.now();const[e,g]=await Promise.all([pull('latest.json'),pull('guides.json')]);busy=false;
+  if(g?.saved&&stamp(g)>stamp(guides)){guides=g;store.set('guides',g);if(ed&&/^(|#today|#topics|#music|#movies|#tv)$/.test(location.hash)&&!undo)route(true)}
+  if(!e?.stories){failed=!ed;ready=true;if(!ed)route(true);return}
+  if(latest&&stamp(e)<=stamp(latest)){ready=true;return}
+  const body=x=>JSON.stringify({...x,checked:0,saved:0}),same=latest&&body(latest)===body(e),onLatest=!ed||ed.date===latest?.date,typing=document.activeElement?.tagName==='TEXTAREA';
+  if(same&&ed===latest){ed=e;$('when').innerHTML=`${E(e.label)}<br>${e.checked?'Checked '+E(e.checked):E(e.published)}`}
+  latest=e;store.set('edition',e);issues=null;failed=false;const first=!ed;ready=true;
+  if(onLatest&&!same&&!first&&/^#(story|debate)/.test(location.hash)){$('note').hidden=false;$('notetxt').innerHTML='A fresh update just came in. <a href="#today">See what changed</a>'}
+  else if(onLatest&&!same&&!typing){ed=e;route(true)}}
+$('topicbar').innerHTML=CATS.map(c=>`<a href="#${c[0]}">${E(c[1])}</a>`).join('');ro.observe($('cob'));drawCob();route();refresh();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>9e4)refresh()});
+setInterval(()=>{if(!document.hidden)refresh()},6e5);
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
