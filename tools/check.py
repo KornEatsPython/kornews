@@ -39,7 +39,7 @@ need(d,["label","published","headline","dek","numbers","stories","local","wire",
 if len(d["numbers"])!=4:bad.append("need exactly 4 numbers")
 for n in d["numbers"]:need(n,["label","value","note","u"],"number");url(n.get("u"),"number")
 up=d.get("updates") or []
-if not 9<=len(d["stories"])<=(34 if up else 24):bad.append("wrong number of stories")
+if not 9<=len(d["stories"])<=(32 if up else 24):bad.append("wrong number of stories")
 have=[s.get("beat") for s in d["stories"]]
 for b in ("Politics","Money","World","Home"):
     if b not in have:bad.append(f"no story for {b}")
@@ -55,6 +55,7 @@ if not up and d.get("date","")>="2027-01-01":   # a new morning edition
         if not have.count(b):bad.append(f"{b}: needs a full story")
     if len(d["stories"])<17:bad.append("a morning edition has 18 to 22 stories")
     if not d["stories"][0].get("deep"):bad.append("the lead story needs a deep dive")
+if sum(bool(s.get("deep")) for s in d["stories"])>12:bad.append("at most 12 deep dives")
 ids=set()
 for s in d["stories"]:
     w=s.get("id","?");lt=s.get("beat") in LIGHT
@@ -109,5 +110,6 @@ for x in d.get("blind") or []:
     if x.get("thin") not in("left","right","both"):bad.append("blind: thin")
 g=d["debate"];need(g,["q","yes","no","turns"],"debate")
 if len(g["yes"])!=len(g["no"]):bad.append("debate: sides must have the same number of points")
-if len(json.dumps(d))>260000:bad.append("too large")
+size=len(json.dumps(d,ensure_ascii=False,separators=(",",":")).encode())
+if size>250000:bad.append(f"too large: {size} bytes, at most 250000. Trim the longest older stories, or drop the least important quick hits")
 print("OK" if not bad else "\n".join(bad));sys.exit(bool(bad))
