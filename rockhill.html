@@ -49,12 +49,12 @@ h1,h2,h3,b,button,a,dt,span{font-variant-numeric:lining-nums}*{font-synthesis:no
 
 <style>
 .rail{position:sticky;top:0;z-index:5;background:var(--sea)}.rail .in{display:flex;padding-inline:max(0px,calc(4vw - 18px))}
-.rail a{font:750 18px/1 var(--disp);color:var(--onfield);text-decoration:none;padding:18px 18px 17px;text-align:center}.rail a[aria-current]{background:var(--corn);color:#14231a}@media(max-width:600px){.rail .in{padding:0}.rail a{flex:1;padding-inline:0;font-size:17px}}
+.rail a{font:750 18px/1 var(--disp);color:var(--onfield);text-decoration:none;padding:18px 18px 17px;text-align:center}.rail a[aria-current]{background:var(--corn);color:#14231a}@media(max-width:600px){.rail .in{padding:0}.rail a{flex:1 0 auto;padding-inline:4px;font-size:16px}.rail .lg{display:none}}@media(max-width:350px){.rail a{font-size:14.5px;padding-inline:2px}}
 .strip{border-bottom:3px solid var(--line)}.strip .in{display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:max(4px,calc(4vw - 12px));-webkit-mask:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.strip .in::after{content:"";flex:0 0 40px}
 .strip a{flex:none;font:650 17px/1 var(--ui);color:var(--ink);text-decoration:none;padding:17px 12px 13px;border-bottom:5px solid transparent}.strip a[aria-current]{font-weight:700;border-color:var(--corn);background:var(--soft)}
 main{min-height:50vh}.note{background:var(--soft);font:16px/1.45 var(--ui);border-bottom:3px solid var(--line)}.note .in{padding-block:14px}
 </style>
-<nav class="rail" aria-label="Sections"><div class="in" id="rail"><a href="#today">Today</a><a href="#topics">Topics</a><a href="#local">Local</a><a href="#debate">Debate</a><a href="#saved">Saved</a></div></nav>
+<nav class="rail" aria-label="Sections"><div class="in" id="rail"><a href="#today">Today</a><a href="#topics">Topics</a><a href="#local">Local</a><a href="#off-the-cob" aria-label="Off the Cob"><span class="lg">Off the </span>Cob</a><a href="#debate">Debate</a><a href="#saved">Saved</a></div></nav>
 <section class="hero" id="hero"><div class="in"><h1 id="day">The news, without the feed.</h1><p id="dek">One short edition each morning, updated through the day. Read it, then get on with your day.</p></div>
 <div class="cobrow"><svg id="cob" role="img" aria-label="Reading progress"></svg><p class="in" id="cobtxt">Loading stories</p></div></section>
 <nav class="strip" id="strip" aria-label="Topics"><div class="in" id="topicbar"></div></nav>
@@ -98,6 +98,9 @@ main{min-height:50vh}.note{background:var(--soft);font:16px/1.45 var(--ui);borde
 .two{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media(max-width:640px){.two{grid-template-columns:1fr}}
 .story .tri{border-top:0;margin-top:0}
 .deep div{display:grid;gap:12px;padding-top:14px}.deep div+div{border-top:1px solid var(--line);margin-top:6px;padding-top:22px}.deep h3{font-size:26px}.deep p{font-size:18.5px;line-height:1.58}.deep .small{font-size:15px}
+.band{background:var(--field);color:var(--onfield);border-top:3px solid var(--line)}.band .in{padding-block:30px 34px}.band .hd{display:flex;justify-content:space-between;align-items:baseline;gap:14px;color:inherit;text-decoration:none;padding-bottom:14px}.band h2{font-size:34px;color:var(--corn)}.band .hd span{font:700 16px/1.2 var(--ui);color:var(--onfield)}
+.band ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.band li a{display:grid;gap:5px;color:inherit;text-decoration:none;border-top:1px solid #6f9a7f;padding-block:15px}.band li span{font:700 15px/1.3 var(--ui);color:var(--corn)}.band li b{font:750 22px/1.14 var(--disp)}.band a:hover b,.band .hd:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.band .read b{color:#b9cdbd}@media(max-width:700px){.band ul{grid-template-columns:1fr}}
+.slow{max-width:760px}.slow .body{display:grid;gap:20px;border-top:3px solid var(--line);padding-top:26px}.slow .body p{font-size:19px;line-height:1.62}.slow .body h2{font-size:29px;padding-top:14px}.slow .flip{display:grid;grid-template-columns:1fr 1fr;border:0;padding:0;gap:0}.slow .flip div{padding:20px 22px;background:var(--soft);display:grid;gap:8px;align-content:start}.slow .flip div+div{background:var(--corn);color:#14231a}.slow .flip h2{font-size:21px}.slow .flip p{font-size:18px;line-height:1.45}@media(max-width:600px){.slow .flip{grid-template-columns:1fr}}
 .cross{display:grid;border-top:1px solid var(--line);padding-top:18px}.cross h3{font-size:22px;padding-bottom:8px}.cross p{padding-block:10px}
 .when div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding-block:10px;border-top:1px solid var(--line)}.when div:first-child{border-top:0;padding-top:0}.when dt{font:750 17px/1.5 var(--disp)}
 .story .next,.next{background:var(--field);color:var(--onfield);border:0;padding:28px 24px}.story .next h2,.next h2{font-size:19px;color:var(--corn)}.next h3{font-size:clamp(27px,4.6vw,38px)}.next p{color:#dce8d8}.next label,.ask label{font:700 16.5px/1.4 var(--ui)}
@@ -126,7 +129,7 @@ const A=(u,n,c='')=>/^https:\/\//.test(u||'')?`<a ${c} href="${E(u)}" target="_b
 const store={get(k){try{return JSON.parse(localStorage.getItem('kornews-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('kornews-'+k,JSON.stringify(v))}catch(e){}}};
 const localDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const SIDES=[['left','Left','L'],['center','Center','C'],['right','Right','R']];
-let ed=store.get('edition'),latest=ed,issues=null,guides=store.get('guides')||{},seg=store.get('seg')||{},town=store.get('town'),undo=null,from={h:'#today',n:'today'},view='',pos={},area=store.get('area')||window.KN_AREA||'charleston',ready=false,failed=false;
+let ed=store.get('edition'),latest=ed,issues=null,guides=store.get('guides')||{},seg=store.get('seg')||{},town=store.get('town'),undo=null,from={h:'#today',n:'today'},view='',pos={},area=store.get('area')||window.KN_AREA||'charleston',ready=false,failed=false,cob=store.get('cob'),cobNow=null;
 // reads: {date:[ids]}, saved: {"date/id":{title,beat}}, takes: {"date/id":{t,at,title,q,v}}
 const mine={reads:store.get('reads')||{},saved:store.get('saved')||{},takes:store.get('takes')||{},marks:store.get('marks')||{}};
 
@@ -166,7 +169,7 @@ function today(){const l=ed.stories[0],known=new Set(ORDER),odd=ed.stories.slice
   ${l.sides?`<div class="tri">${SIDES.filter(x=>l.sides[x[0]]).map(([k,n,c])=>`<div class="${c}"><b>From the ${n.toLowerCase()}</b>${E(first(l.sides[k].t))}</div>`).join('')}</div>`:''}</article></div>
   <section class="quick" aria-label="Key numbers"><div class="in"><a href="#money">${(ed.numbers||[]).map(n=>`<span>${E(n.label)}<b>${E(n.value)}</b></span>`).join('')}</a></div></section>
   <div class="in"><div class="cats">${CATS.slice(0,3).map(catHTML).join('')}${near()}${CATS.slice(3).map(catHTML).join('')}${odd.length?`<section class="cat"><div class="hd"><h2>More</h2></div>${odd.map((s,i)=>rowHTML(s,i)).join('')}</section>`:''}</div>
-  <div class="pair"><a href="#blind-spots"><h2>What your feed skipped</h2>${(ed.blind||[]).map(b=>`<p>${E(b.title)}</p>`).join('')||'<p>No clear blind spot today</p>'}</a><a href="#debate"><h2>Today\u2019s debate</h2><p>${E(ed.debate?.q||'No debate today')}</p></a></div></div>
+  </div>${cobBand()}<div class="in"><div class="pair"><a href="#blind-spots"><h2>What your feed skipped</h2>${(ed.blind||[]).map(b=>`<p>${E(b.title)}</p>`).join('')||'<p>No clear blind spot today</p>'}</a><a href="#debate"><h2>Today\u2019s debate</h2><p>${E(ed.debate?.q||'No debate today')}</p></a></div></div>
   <section class="end"><div class="in"><h2>That's the edition.</h2><p>Nothing loads below this. KorNews checks again every two hours and flags only what moved.</p><div class="row2"><a class="btn" href="#topics">Browse the topics</a></div></div></section>`}
 const nums=()=>`<section class="nums" aria-label="Key numbers"><div class="in">${(ed.numbers||[]).map(n=>`<div><span>${E(n.label)}</span><b>${E(n.value)}</b><p>${E(n.note)} ${A(n.u,'Source')}</p></div>`).join('')}</div></section>`;
 
@@ -235,8 +238,22 @@ function debate(){const d=ed.debate;if(!d)return`<div class="in pg"><h1 tabindex
   const col=(t,a)=>`<section class="sidecol"><h2>${t}</h2>${a.map(x=>`<p>${E(x.t)} ${x.u?A(x.u,x.n):''}</p>`).join('')}</section>`;
   return`<div class="in pg" style="max-width:980px"><h1 tabindex="-1">${E(d.q)}</h1><div class="two">${col('The case for yes',d.yes)}${col('The case for no',d.no)}</div><section class="you"><h2>What it turns on</h2><p>${E(d.turns)}</p></section>
   <section class="next" style="display:grid;gap:12px"><h2>Where do you land?</h2><div class="chips">${['Yes','No','Torn'].map(x=>`<button class="btn" data-vote="${x}" aria-pressed="${v===x}">${x}</button>`).join('')}</div>${takeBox(key,'Say why, in a sentence or two')}</section></div>`}
+/* Off the Cob: five slow reads a day, kept apart from the news. cob = {date, label, reads:[...], past:[...]} */
+const cobPast={},cobHref=(x,d)=>`#cob-${E(x.id)}-on-${E(d)}`,cobRead=(x,d)=>readSet(d).has('cob-'+x.id);
+async function openCob(d){if(cob?.date===d)return cob;if(!cobPast[d])cobPast[d]=await pull('cob/'+d+'.json');return cobPast[d]||null}
+const cobBand=()=>cob?.reads?.length?`<section class="band"><div class="in"><a class="hd" href="#off-the-cob"><h2>Off the Cob</h2><span>Five slow reads</span></a><ul>${cob.reads.map(x=>`<li><a class="${cobRead(x,cob.date)?'read':''}" href="${cobHref(x,cob.date)}"><span>${E(x.subject)}</span><b>${E(x.title)}</b></a></li>`).join('')}</ul></div></section>`:'';
+function cobPage(){const row=(x,d)=>{const r=cobRead(x,d);return`<a class="row ${r?'read':''}" href="${cobHref(x,d)}"><span><span class="beat">${E(x.subject)}, ${E(x.min||5)} min</span><h3>${E(x.title)}</h3><p>${E(x.dek)}</p></span><span class="k" role="img" aria-label="${r?'Read':'Not read yet'}"></span></a>`},past=(cob?.past||[]).filter(x=>x.date!==cob.date);
+  return`<div class="in pg"><h1 tabindex="-1">Off the Cob</h1><p style="font-size:20px">Five slow reads a day, away from the news. What most people get wrong, and ideas that change how you think.</p>${cob?.reads?.length?`<div class="list">${cob.reads.map(x=>row(x,cob.date)).join('')}</div>`:'<p>The first five are being written now. They show up here as soon as they\u2019re ready.</p>'}${past.length?`<section class="sidecol"><h2>Earlier reads</h2>${past.map(x=>`<div class="item"><a class="h" href="${cobHref(x,x.date)}">${E(x.title)}</a><span class="small">${E(x.subject)}, ${md(x.date)}</span></div>`).join('')}</section>`:''}</div>`}
+function cobStory(x,c){const key=c.date+'/cob-'+x.id,sv=!!mine.saved[key],nx=c.reads[c.reads.indexOf(x)+1],src=a=>(a||[]).map(n=>x.sources?.[n]?A(x.sources[n].u,x.sources[n].n):'').filter(Boolean).join(', '),ps=v=>[].concat(v||[]).map(y=>`<p>${E(y)}</p>`).join('');
+  return`<article class="in story slow" data-key="${E(key)}"><header><div class="bar"><a class="btn lnk" href="${E(from.h)}">Back to ${E(from.n)}</a><button class="btn" id="keep" aria-pressed="${sv}">${sv?'Saved':'Save'}</button></div><p class="beat" style="margin-top:20px">${E(x.subject)}, ${E(x.min||5)} min</p><h1 tabindex="-1">${E(x.title)}</h1><p class="nut">${E(x.dek)}</p></header>
+  ${x.flip?`<section class="flip"><div><h2>What most people think</h2><p>${E(x.flip.think)}</p></div><div><h2>What the evidence shows</h2><p>${E(x.flip.truth)}</p></div></section>`:''}
+  <div class="body">${(x.body||[]).map(b=>`${b.h?`<h2>${E(b.h)}</h2>`:''}${ps(b.p)}${b.s?.length?`<p class="small" style="font-size:15px;line-height:1.45">${src(b.s)}</p>`:''}`).join('')}</div>
+  ${x.gray?`<section><h2>Where it gets complicated</h2>${ps(x.gray)}</section>`:''}
+  ${x.use?`<section class="you"><h2>Carry it with you</h2>${ps(x.use)}</section>`:''}
+  <section><h2>Go further</h2><ul class="srcs">${(x.sources||[]).map(s=>`<li>${A(s.u,s.n)}${s.t?`<br><span>${E(s.t)}</span>`:''}</li>`).join('')}</ul></section>
+  ${nx?`<div><a class="btn fill lnk" href="${cobHref(nx,c.date)}">Next: ${E(nx.title)}</a></div>`:`<div><a class="btn fill lnk" href="#off-the-cob">That\u2019s all five</a></div>`}</article>`}
 function saved(){const sv=Object.entries(mine.saved).sort((a,b)=>a[0]<b[0]?1:-1),tk=Object.entries(mine.takes).filter(x=>x[1].t||x[1].v).sort((a,b)=>(b[1].at||0)-(a[1].at||0));
-  const h=k=>{const[d,i]=k.split('/');return i==='debate'?`#debate-${d}`:`#story-${i}-on-${d}`};
+  const h=k=>{const[d,i]=k.split('/');return i==='debate'?`#debate-${d}`:i.startsWith('cob-')?`#${i}-on-${d}`:`#story-${i}-on-${d}`};
   return`<div class="in pg"><h1 tabindex="-1">Your shelf</h1><div class="two">${shelf('Your watchlist',['movies','tv'],'Tap Watchlist on any movie or show and it waits here.')}${shelf('Music you saved',['music'],'Tap Save on a concert, festival or album and it waits here.')}</div><div class="two"><section class="sidecol"><h2>Saved stories</h2>${sv.map(([k,x])=>`<div class="item"><a class="h" href="${E(h(k))}">${E(x.title)}</a><span class="small">${E(k.split('/')[0])}, ${E(cat(x.beat))}</span></div>`).join('')||'<p>Tap Save on any story and it waits here.</p>'}</section>
   <section class="sidecol"><h2>Your takes</h2>${tk.map(([k,x])=>`<div class="item"><a class="h" href="${E(h(k))}">${E(x.title)}</a>${x.v?`<span class="small">You said ${E(x.v.toLowerCase())}</span>`:''}<p>${E(x.t)}</p><span class="small">${E(k.split('/')[0])}</span></div>`).join('')||'<p>Your answers to the Next level questions build up here, so you can see how your thinking moves.</p>'}</section></div>
   <section class="sidecol"><h2>Back issues</h2><div id="issues">${issuesHTML()}</div></section></div>`}
@@ -251,22 +268,24 @@ async function route(keep){let h=location.hash.slice(1)||'today',m;
   if(!ed){if(failed)$('main').innerHTML='<div class="in pg"><h1>KorNews couldn\u2019t reach its stories</h1><p>Reload the page. If it keeps happening, check your internet connection and try again in a minute.</p></div>';else if(ready)$('main').innerHTML='<div class="in pg"><h1>The first edition is on its way</h1><p>Stories show up here as soon as it\u2019s written.</p></div>';return}
   if(m=h.match(/^(?:(story-.+)-on|day|debate)-(\d{4}-\d\d-\d\d)$/)){const ok=await openDay(m[2]);if(ok)h=m[1]||(h.startsWith('day')?'today':'debate');else if(!ready)return}
   if((m=h.match(/^(local-)?(charleston|rock-hill)$/))&&setArea(m[2]))h=m[1]?'local':'today';
-  const s=h.startsWith('story-')&&ed.stories.find(x=>'story-'+x.id===h),isCat=CATS.some(c=>c[0]===h),v=s?'story':isCat||['today','topics','local','wire','blind-spots','debate','saved'].includes(h)?h:'today',was=view;
+  let c=null,cd=null;if(m=h.match(/^cob-(.+)-on-(\d{4}-\d\d-\d\d)$/)){cd=await openCob(m[2]);c=cd?.reads?.find(x=>x.id===m[1])||null;if(!c&&!ready)return;h=c?'cob':'off-the-cob'}cobNow=c&&{title:c.title,beat:'Off the Cob'};
+  const s=h.startsWith('story-')&&ed.stories.find(x=>'story-'+x.id===h),isCat=CATS.some(c=>c[0]===h),v=s?'story':c?'cob':isCat||['today','topics','local','off-the-cob','wire','blind-spots','debate','saved'].includes(h)?h:'today',was=view;
   if(v==='today'&&!location.hash.startsWith('#day')&&lastHash!==null&&!keep&&latest)ed=latest;if(!keep)undo=null;const old=ed.date!==latest?.date;
-  if(!s)from={h:location.hash||'#today',n:isCat?CATS.find(c=>c[0]===h)[1]:{today:old?'that day':'today',topics:'topics',local:'local news',wire:'quick hits','blind-spots':'blind spots',debate:'the debate',saved:'your shelf'}[v]};
-  $('main').innerHTML=s?story(s):isCat?topic(h):{today,topics,local,wire,'blind-spots':blind,debate,saved}[v]();
+  if(!s&&!c)from={h:location.hash||'#today',n:isCat?CATS.find(c=>c[0]===h)[1]:{today:old?'that day':'today',topics:'topics',local:'local news','off-the-cob':'Off the Cob',wire:'quick hits','blind-spots':'blind spots',debate:'the debate',saved:'your shelf'}[v]};
+  $('main').innerHTML=s?story(s):c?cobStory(c,cd):isCat?topic(h):{today,topics,local,'off-the-cob':cobPage,wire,'blind-spots':blind,debate,saved}[v]();
   $('hero').hidden=v!=='today';$('strip').hidden=!(v==='today'||isCat);$('day').textContent=ed.headline;$('dek').textContent=ed.dek;$('when').innerHTML=`${E(ed.label)}${ed.checked?'<br>Checked '+E(ed.checked):ed.published?'<br>'+E(ed.published):''}`;
-  const tab=x=>['today','local','debate','saved'].includes(x)?x:'topics',lit=(q,x)=>document.querySelectorAll(q).forEach(a=>a.getAttribute('href')==='#'+x?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));lit('#rail a',s?(from.h.startsWith('#day')?'today':tab(from.h.slice(1).replace(/^(local-)?(charleston|rock-hill)$/,'today'))):tab(v));lit('#topicbar a',h);
+  const tab=x=>x==='cob'?'off-the-cob':['today','local','off-the-cob','debate','saved'].includes(x)?x:'topics',lit=(q,x)=>document.querySelectorAll(q).forEach(a=>a.getAttribute('href')==='#'+x?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));lit('#rail a',s?(from.h.startsWith('#day')?'today':tab(from.h.slice(1).replace(/^(local-)?(charleston|rock-hill)$/,'today'))):tab(v));lit('#topicbar a',h);
   if(isCat&&!keep){const b=$('topicbar'),a=b.querySelector('[aria-current]');if(a)b.scrollLeft=a.offsetLeft-b.offsetLeft-b.clientWidth/2+a.offsetWidth/2}
   const late=!old&&ed.date<localDay();$('note').hidden=!(old||late);
   if(old)$('notetxt').innerHTML=`You're reading the edition from ${E(ed.label)}. <a href="#today">Go to the latest</a>`;else if(late)$('notetxt').textContent=`Today's edition isn't in yet. This one is from ${ed.label}.`;
   if(s&&!readSet(ed.date).has(rid(s))){mine.reads[ed.date]=[...(mine.reads[ed.date]||[]),rid(s)];const ks=Object.keys(mine.reads).sort();while(ks.length>45)delete mine.reads[ks.shift()];save('reads')}
+  if(c&&!cobRead(c,cd.date)){mine.reads[cd.date]=[...(mine.reads[cd.date]||[]),'cob-'+c.id];save('reads')}
   if(v==='today')drawCob();if(v==='saved')loadIssues();
-  const now=location.hash||'#today';view=now;if(lastHash!==null&&lastHash!==location.hash){scrollTo(0,!s&&was.startsWith('#story')?pos[now]||0:0);document.querySelector('main h1')?.focus({preventScroll:true})}lastHash=location.hash}
+  const now=location.hash||'#today';view=now;if(lastHash!==null&&lastHash!==location.hash){scrollTo(0,!s&&!c&&/^#(story|cob)-/.test(was)?pos[now]||0:0);document.querySelector('main h1')?.focus({preventScroll:true})}lastHash=location.hash}
 try{history.scrollRestoration='manual'}catch(e){}
 addEventListener('scroll',()=>{if(view===(location.hash||'#today'))pos[view]=scrollY},{passive:true});
 
-const cur=()=>{const k=document.querySelector('main [data-key]')?.dataset.key,id=k?.split('/')[1];return{k,s:id==='debate'?null:ed.stories.find(x=>x.id===id)}};
+const cur=()=>{const k=document.querySelector('main [data-key]')?.dataset.key,id=k?.split('/')[1];return{k,s:id==='debate'?null:cobNow||ed.stories.find(x=>x.id===id)}};
 function setTake(patch,wait){const{k,s}=cur();if(!k)return;mine.takes[k]={...(mine.takes[k]||{}),title:s?s.title:ed.debate.q,q:s?s.next_level?.q:ed.debate.q,...patch,at:Date.now()};if(!mine.takes[k].t&&!mine.takes[k].v)delete mine.takes[k];save('takes',wait);$('saved').textContent='Saved'}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   const h0=(location.hash||'#today').slice(1);
@@ -290,14 +309,15 @@ const RAW='https://raw.githubusercontent.com/KornEatsPython/kornews/main/data/';
 async function pull(p){for(const b of[RAW,'/live/','/data/']){try{const r=await fetch(b+p,{cache:'no-cache',signal:AbortSignal.timeout?.(9000)});if(r.ok)return await r.json()}catch(e){}}return null}
 const stamp=x=>x?.saved||x?.date||'';
 let busy=false,at=0;
-async function refresh(){if(busy)return;busy=true;at=Date.now();const[e,g]=await Promise.all([pull('latest.json'),pull('guides.json')]);busy=false;
+async function refresh(){if(busy)return;busy=true;at=Date.now();const[e,g,k]=await Promise.all([pull('latest.json'),pull('guides.json'),pull('cob.json')]);busy=false;
+  if(k?.reads?.length&&stamp(k)>stamp(cob)){cob=k;store.set('cob',k);if(ed&&/^(|#today|#off-the-cob)$/.test(location.hash))route(true)}
   if(g?.saved&&stamp(g)>stamp(guides)){guides=g;store.set('guides',g);if(ed&&/^(|#today|#topics|#music|#movies|#tv)$/.test(location.hash)&&!undo)route(true)}
   if(!e?.stories){failed=!ed;ready=true;if(!ed)route(true);return}
   if(latest&&stamp(e)<=stamp(latest)){ready=true;return}
   const body=x=>JSON.stringify({...x,checked:0,saved:0}),same=latest&&body(latest)===body(e),onLatest=!ed||ed.date===latest?.date,typing=document.activeElement?.tagName==='TEXTAREA';
   if(same&&ed===latest){ed=e;$('when').innerHTML=`${E(e.label)}<br>${e.checked?'Checked '+E(e.checked):E(e.published)}`}
   latest=e;store.set('edition',e);issues=null;failed=false;const first=!ed;ready=true;
-  if(onLatest&&!same&&!first&&/^#(story|debate)/.test(location.hash)){$('note').hidden=false;$('notetxt').innerHTML='A fresh update just came in. <a href="#today">See what changed</a>'}
+  if(onLatest&&!same&&!first&&/^#(story|debate|cob)/.test(location.hash)){$('note').hidden=false;$('notetxt').innerHTML='A fresh update just came in. <a href="#today">See what changed</a>'}
   else if(onLatest&&!same&&!typing){ed=e;route(true)}}
 $('topicbar').innerHTML=CATS.map(c=>`<a href="#${c[0]}">${E(c[1])}</a>`).join('');ro.observe($('cob'));drawCob();route();refresh();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-at>9e4)refresh()});

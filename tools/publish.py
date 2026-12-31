@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Puts KorNews data into this repo's data/ folder, where the website reads it.
-usage: python3 -I tools/publish.py [--edition day.json ...] [--music music.json] [--movies movies.json] [--tv tv.json]
+usage: python3 -I tools/publish.py [--edition day.json ...] [--music music.json] [--movies movies.json] [--tv tv.json] [--cob cob.json]
 Each input is one document as saved in the app (a {"data": ...} wrapper is fine). Writes nothing if any input is bad."""
 import argparse, datetime as dt, json, pathlib, re, sys
 D = pathlib.Path(__file__).resolve().parent.parent / "data"
@@ -24,6 +24,7 @@ def bad_links(o):
 a = argparse.ArgumentParser(); a.add_argument("--edition", action="append", default=[])
 G = ("music", "movies", "tv")
 for g in G: a.add_argument("--" + g)
+a.add_argument("--cob")
 a = a.parse_args(); now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 eds, gs, bad = [], {}, []
 for p in a.edition:
@@ -35,6 +36,10 @@ for g in G:
     if getattr(a, g):
         gs[g] = load(getattr(a, g)); bad += [f"{g}: link {u}" for u in bad_links(gs[g])]
         if not (gs[g].get("shows") or gs[g].get("theaters")): bad.append(f"{g}: looks empty")
+cb = load(a.cob) if a.cob else None
+if cb:
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", str(cb.get("date"))) or len(cb.get("reads") or []) != 5: bad.append("cob: needs a date and 5 reads")
+    bad += [f"cob: link {u}" for u in bad_links(cb)]
 if bad: sys.exit("NOT PUBLISHED\n" + "\n".join(bad))
 strip = lambda o: {k: v for k, v in (o or {}).items() if k != "saved"}
 for e in sorted(eds, key=lambda e: e["date"]):
@@ -49,4 +54,12 @@ if days:
 if gs:
     old = have("guides.json") or {}; new = {**strip(old), **gs}
     if new != strip(old): put("guides.json", {**new, "saved": now}); print("guides", ", ".join(gs))
+if cb:   # Off the Cob: one file a day, plus the newest one with a list of earlier reads
+    prev = [have(f"cob/{f.stem}.json") for f in sorted((D / "cob").glob("*.json"), reverse=True) if f.stem < cb["date"]]
+    cb["past"] = [{"date": c["date"], "id": x["id"], "title": x["title"], "subject": x["subject"]} for c in prev for x in c["reads"]][:150]
+    pathlib.Path(a.cob).write_text(json.dumps(cb, ensure_ascii=False, indent=1), encoding="utf-8")
+    cb["saved"] = now; put(f"cob/{cb['date']}.json", {k: v for k, v in cb.items() if k != "past"})
+    cur = have("cob.json")
+    if not cur or cur["date"] <= cb["date"]: put("cob.json", cb)
+    print("Off the Cob", cb["date"], "|", len(cb["past"]), "earlier reads")
 print("OK. Latest edition:", days[0] if days else "none")
