@@ -54,11 +54,13 @@ if days:
 if gs:
     old = have("guides.json") or {}; new = {**strip(old), **gs}
     if new != strip(old): put("guides.json", {**new, "saved": now}); print("guides", ", ".join(gs))
+def all_reads(c): return c["reads"] + (c.get("philosophy") or []) + ((c.get("mindfulness") or {}).get("reads") or [])
 if cb:   # Off the Cob: one file a day, plus the newest one with a list of earlier reads
     prev = [have(f"cob/{f.stem}.json") for f in sorted((D / "cob").glob("*.json"), reverse=True) if f.stem < cb["date"]]
-    cb["past"] = [{"date": c["date"], "id": x["id"], "title": x["title"], "subject": x["subject"]} for c in prev for x in c["reads"]][:150]
+    cb["past"] = [{"date": c["date"], "id": x["id"], "title": x["title"], "subject": x["subject"]} for c in prev for x in all_reads(c)][:300]
+    cb["quoted"] = [{"date": c["date"], "who": q["who"], "t": q["t"]} for c in prev for q in (c.get("quotes") or {}).values()][:300]
     pathlib.Path(a.cob).write_text(json.dumps(cb, ensure_ascii=False, indent=1), encoding="utf-8")
-    cb["saved"] = now; put(f"cob/{cb['date']}.json", {k: v for k, v in cb.items() if k != "past"})
+    cb["saved"] = now; put(f"cob/{cb['date']}.json", {k: v for k, v in cb.items() if k not in ("past", "quoted")})
     cur = have("cob.json")
     if not cur or cur["date"] <= cb["date"]: put("cob.json", cb)
     print("Off the Cob", cb["date"], "|", len(cb["past"]), "earlier reads")
